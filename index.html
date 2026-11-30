@@ -259,7 +259,7 @@ header.scrolled{border-bottom-color:var(--line)}
 <p class="ask" data-r><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>Sounds good. What's next?</p>
 <h2 data-r style="--i:1;font-size:clamp(26px,3.6vw,34px);max-width:18em">Let's talk about the system behind your growth.</h2>
 <p class="lead" data-r style="--i:2">I'm looking for remote roles in growth operations, product or partnerships, and I take on automation projects. Email is fastest.</p>
-<div data-r class="row" style="--i:3;margin-top:26px;gap:10px;align-items:center">
+<div class="row" style="margin-top:26px;gap:10px;align-items:center">
 <a class="btn solid" href="mailto:imamfikri350@gmail.com">Email me <span class="arr" aria-hidden="true">→</span></a>
 <a class="btn" href="https://www.linkedin.com/in/imamfikri/">LinkedIn</a>
 <a class="btn" href="https://docs.google.com/document/d/1YkBaGA2-xTdH233ll5CEelQgkALzVCgUfOtSRQ9N1eA/export?format=pdf">Download CV</a>
@@ -281,6 +281,11 @@ header.scrolled{border-bottom-color:var(--line)}
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   document.querySelectorAll('[data-r], .photo-wrap').forEach((el) => revealIO.observe(el));
+  // Safety net: anything still hidden is shown once the reader reaches the bottom
+  addEventListener('scroll', () => {
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 120)
+      document.querySelectorAll('[data-r]:not(.in)').forEach((el) => el.classList.add('in'));
+  }, { passive: true });
 
   // Count-up when the numbers come into view
   const counters = [...document.querySelectorAll('[data-count]')];
