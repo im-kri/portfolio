@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Discovery Lab · Product demo · Imam Fikri</title>
+<meta name="description" content="A clickable replica of Creator Discovery Lab, the creator operations platform I designed and built at HeyRCG. Placeholder data, real layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1F4D3A;--green2:#2D6A4F;--deep:#12352A;--sage:#E7F0EA;--stone:#F0EEE8;--bg:#FBFAF7;
+  --ink:#141414;--muted:#3F3B37;--soft:#57534E;--line:#E5E2DB;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  /* app palette */
+  --app-bg:#F6F4EE;--app-card:#fff;--app-line:#E8E4DA;--hot:#B45309;--hot-bg:#FFF7ED;--pipe:#0F766E;--pipe-bg:#ECFDF5;
+  --warm:#7C3AED;--warm-bg:#F5F3FF;--low:#44403C;--low-bg:#F5F5F4;--red:#DC2626;--amber:#D97706;--blue:#2563EB;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15}
+p{margin:0}
+a{color:var(--ink)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--green2);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1180px;margin:0 auto}
+.nav a{text-decoration:none}
+.nav .name{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.nav .links{display:flex;gap:22px;font-size:14px}
+.nav .links a{color:var(--soft)}
+.nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;transition:transform .16s var(--ease-out),background-color .2s,color .2s;cursor:pointer}
+.btn.solid{background:var(--green);border-color:var(--green);color:#fff}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{background:var(--ink);color:#fff}.btn.solid:hover{background:var(--deep)}}
+
+.hero{padding:clamp(48px,7vw,80px) 0 28px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green2)}
+.hero h1{margin-top:12px;max-width:16em}
+.hero .lede{margin-top:16px;color:var(--muted);max-width:44em;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:28px 44px;margin-top:30px}
+.stat .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;line-height:1;color:var(--green)}
+.stat .l{margin-top:6px;font-size:14px;color:var(--soft);max-width:14em}
+.note{margin-top:28px;display:inline-flex;gap:10px;align-items:flex-start;background:var(--sage);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--deep);max-width:52em}
+
+/* ===================== DEMO WINDOW ===================== */
+.demo-band{padding:12px 0 64px}
+.hint{font-size:14px;color:var(--soft);margin-bottom:12px}
+.scroller{overflow-x:auto;border-radius:16px;box-shadow:0 30px 60px -20px rgba(18,53,42,.35),0 0 0 1px rgba(18,53,42,.08)}
+.app{min-width:1040px;background:var(--app-bg);font-size:13px;line-height:1.4;color:#1c1917;border-radius:16px;overflow:hidden}
+.app button{font:inherit;cursor:pointer}
+.app select{font:inherit;font-size:12px;border:1px solid var(--app-line);border-radius:8px;padding:5px 8px;background:#fff;color:#1c1917}
+.topbar{background:var(--deep);color:#fff;display:flex;align-items:center;gap:18px;padding:0 18px;height:50px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;white-space:nowrap}
+.logo .mark{width:30px;height:24px;border-radius:6px;background:#fff;color:var(--deep);display:grid;place-items:center;font-size:9px;font-weight:800;letter-spacing:.02em}
+.badge{white-space:nowrap;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:#CFE3D7}
+.tabs{display:flex;height:100%;margin-left:12px}
+.tabs button{white-space:nowrap;font-size:12.5px;background:none;border:0;color:rgba(255,255,255,.6);padding:0 11px;height:100%;display:flex;align-items:center;gap:6px;border-bottom:2px solid transparent;transition:color .15s,background .15s}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected="true"]{color:#fff;background:rgba(255,255,255,.07);border-bottom-color:#9BD3B4}
+.topbar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.tb-btn{white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:8px;padding:6px 11px;font-size:12px}
+.avatar-me{width:28px;height:28px;border-radius:50%;background:#E8833A;display:grid;place-items:center;font-weight:700;font-size:12px}
+.pagehead{background:var(--deep);color:#fff;padding:14px 22px 22px;border-top:1px solid rgba(255,255,255,.06)}
+.pagehead .crumb{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.pagehead h3{font-size:22px;margin-top:4px}
+.pagehead p{color:rgba(255,255,255,.6);font-size:12px;margin-top:4px}
+.view{padding:16px 18px 22px;display:grid;gap:12px}
+.card{background:var(--app-card);border:1px solid var(--app-line);border-radius:12px;padding:14px 16px}
+.card h5{margin:0 0 8px;font-size:13px;font-weight:700}
+.muted{color:#78716c}
+.small{font-size:11px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spacer{margin-left:auto}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#F5F5F4;color:#44403c;white-space:nowrap}
+.pill.micro{background:#F3E8FF;color:#7E22CE}.pill.nano{background:#E0F2FE;color:#0369A1}.pill.mid{background:#FEF3C7;color:#B45309}.pill.macro{background:#FFE4E6;color:#BE123C}
+.pill.core{background:#ECFDF5;color:#047857}.pill.nearby{background:#EFF6FF;color:#1D4ED8}.pill.traveler{background:#FFF7ED;color:#C2410C}
+.pill.ok{background:#DCFCE7;color:#15803D}.pill.out{background:#F5F5F4;color:#1c1917}.pill.act{background:#FEF2F2;color:#B91C1C}
+.chip-btn{border:1px solid var(--app-line);background:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;color:#44403c}
+.chip-btn.on{background:#1c1917;color:#fff;border-color:#1c1917}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:11px;flex:none}
+
+/* database */
+.health-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;margin:6px 0 8px}
+.health-legend{display:flex;gap:18px;font-size:11.5px;color:#57534e}
+.queue{display:flex;gap:10px;overflow:hidden;padding:6px 0}
+.queue .q{display:flex;flex-direction:column;align-items:center;gap:4px;width:58px;flex:none}
+.queue .q .av{width:46px;height:46px;font-size:13px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ring)}
+.queue .q span{font-size:10px;color:#57534e;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quads{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quad{text-align:left;border-radius:12px;padding:14px 16px;border:1.5px solid transparent;transition:transform .15s var(--ease-out),box-shadow .15s}
+.quad:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.06)}
+.quad .big{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;line-height:1}
+.quad b{display:block;margin-top:6px;font-size:13px}
+.quad .rule{font-size:11px;color:#78716c;margin-top:2px}
+.quad .act{font-size:11px;font-weight:600;margin-top:6px}
+.quad.hot{background:var(--hot-bg);color:var(--hot)}.quad.hot b{color:#1c1917}
+.quad.pipe{background:var(--pipe-bg);color:var(--pipe)}.quad.pipe b{color:#1c1917}
+.quad.warm{background:var(--warm-bg);color:var(--warm)}.quad.warm b{color:#1c1917}
+.quad.low{background:var(--low-bg);color:var(--low);border-color:#E7E5E4}
+.quad.sel{border-color:currentColor}
+.filters{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.filters label{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#57534e;display:flex;align-items:center;gap:6px}
+.search{border:1px solid var(--app-line);border-radius:999px;padding:6px 12px;font-size:12px;width:180px}
+.db-grid{display:grid;grid-template-columns:1fr 250px;gap:12px}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+.t th{text-align:left;font-size:10px;letter-spacing:.06em;color:#78716c;font-weight:700;padding:7px 8px;border-bottom:1px solid var(--app-line);white-space:nowrap}
+.t td{padding:8px;border-bottom:1px solid #F1EEE7;white-space:nowrap}
+.t tr:hover td{background:#FAF8F3}
+.score{font-weight:700;color:var(--hot)}
+.who{display:flex;align-items:center;gap:8px}
+.who small{display:block;color:#78716c;font-size:10.5px}
+.pri{border:1px solid var(--app-line);border-radius:10px;padding:10px;display:grid;gap:6px;border-left:3px solid var(--hot)}
+.pri .top{display:flex;align-items:center;gap:8px}
+.pri .s{margin-left:auto;text-align:right;font-weight:700;color:var(--hot);font-size:16px;line-height:1}
+.pri .s small{display:block;font-size:9.5px;color:#78716c;font-weight:500}
+.tbl-scroll{max-height:330px;overflow:auto}
+
+/* discovery */
+.disc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cand{border:1px solid var(--app-line);border-radius:12px;padding:12px;background:#fff;display:grid;gap:8px;transition:opacity .25s,transform .25s var(--ease-out)}
+.cand.gone{opacity:0;transform:scale(.96)}
+.cand .m{display:flex;gap:12px;font-size:11px;color:#57534e}
+.cand .m b{display:block;color:#1c1917;font-size:13px}
+.cand .acts{display:flex;gap:6px}
+.cand .acts button{flex:1;border-radius:8px;padding:6px;border:1px solid var(--app-line);background:#fff;font-size:12px}
+.cand .acts .yes{background:var(--green);border-color:var(--green);color:#fff}
+.src{font-size:10.5px;color:#78716c}
+
+/* report */
+.rep-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.rep-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bars{display:grid;gap:7px}
+.bar-row{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;font-size:11px;color:#57534e}
+.bar-pair{display:grid;gap:2px}
+.bar{height:9px;border-radius:3px;background:var(--deep);display:flex;align-items:center;transition:width .6s var(--ease-out)}
+.bar.c{background:#9BC4AC}
+.bar-val{font-size:10px;color:#57534e;margin-left:4px;white-space:nowrap}
+.bigrate{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;text-align:center;line-height:1;margin:6px 0}
+.delta{text-align:center;font-size:11.5px;font-weight:600}
+.cmp{margin-top:10px;background:#FAF7F0;border-radius:8px;padding:8px 10px;font-size:11px;display:grid;gap:3px}
+.cmp div{display:flex;justify-content:space-between}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;border-top:1px solid var(--app-line);padding-top:8px;text-align:center}
+.rates b{display:block;font-family:'Space Grotesk',sans-serif;font-size:20px}
+.insight{display:flex;gap:10px;align-items:flex-start;background:#F0F7F2;border:1px solid #D6E9DD;border-radius:10px;padding:10px 12px;font-size:12px;color:var(--deep)}
+.seg{display:inline-flex;border:1px solid var(--app-line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:5px 12px;font-size:12px}
+.seg button.on{background:var(--sage);color:var(--deep);font-weight:600}
+.gen{background:var(--deep);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600}
+
+/* deliverables + library */
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tile{border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--app-line)}
+.tile .img{aspect-ratio:4/5;position:relative;display:grid;place-items:center;color:rgba(255,255,255,.9);font-size:22px}
+.tile .img .type{position:absolute;top:6px;left:6px;font-size:9.5px;font-weight:700;background:rgba(0,0,0,.35);color:#fff;border-radius:4px;padding:1px 5px}
+.tile .img .use{position:absolute;bottom:6px;right:6px;font-size:9.5px;font-weight:700;border-radius:4px;padding:1px 5px;background:#fff;color:#1c1917}
+.tile .meta{padding:7px 8px;font-size:10.5px;color:#57534e;display:grid;gap:1px}
+.tile .meta b{color:#1c1917;font-size:11.5px}
+.lib-tiles .img{aspect-ratio:1!important}
+.lib-grid{display:grid;grid-template-columns:200px 1fr;gap:12px}
+.folders{display:grid;gap:4px;align-content:start}
+.folders button{text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;display:flex;justify-content:space-between;color:#44403c}
+.folders button.on{background:var(--sage);color:var(--deep);font-weight:600}
+.planner{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:270px}
+.planner .cell{aspect-ratio:4/5;border-radius:3px;cursor:grab;position:relative;display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:11px;font-weight:600;border:2px solid transparent;transition:transform .15s}
+.planner .cell.picked{border-color:#fff;outline:2px solid var(--blue);transform:scale(.96)}
+.planner .cell .d{position:absolute;bottom:4px;left:5px;font-size:9px;font-weight:700;background:rgba(0,0,0,.35);border-radius:3px;padding:0 4px}
+.plan-wrap{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+
+/* extension */
+.ext-wrap{display:grid;grid-template-columns:1fr 320px;gap:14px}
+.ig{background:#fff;border:1px solid var(--app-line);border-radius:12px;padding:18px}
+.ig .head{display:flex;gap:26px;align-items:center}
+.ig .head .av{width:78px;height:78px;font-size:22px}
+.ig .counts{display:flex;gap:22px;margin-top:8px;font-size:12.5px}
+.ig .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:16px;max-width:440px}
+.ig .grid div{aspect-ratio:1}
+.ext{background:#fff;border:1px solid var(--app-line);border-radius:12px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.ext .eh{background:var(--deep);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:8px;font-weight:600}
+.ext .eb{padding:12px;display:grid;gap:10px}
+.flag{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:8px;padding:8px 10px;font-size:12px}
+.flag.ok{background:#F0FDF4;border-color:#BBF7D0;color:#166534}
+.ext textarea{width:100%;border:1px solid var(--app-line);border-radius:8px;padding:8px;font:inherit;font-size:12px;resize:none;height:96px}
+.ext .btns{display:flex;gap:6px;flex-wrap:wrap}
+.ext .btns button{border:1px solid var(--app-line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12px}
+.ext .btns .p{background:var(--green);border-color:var(--green);color:#fff}
+.toast{position:absolute;right:18px;bottom:18px;background:#1c1917;color:#fff;border-radius:10px;padding:10px 14px;font-size:12px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.app-shell{position:relative}
+
+/* ===================== MODULE NOTES ===================== */
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.mod .k{font-size:12px;font-weight:600;color:var(--green2)}
+.mod h3{font-size:18px;margin-top:6px}
+.mod p{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.band{padding:clamp(48px,7vw,80px) 0}
+.stone{background:var(--stone)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+footer{padding:28px 0 40px;font-size:13px;color:var(--soft)}
+@media (max-width:860px){.mods{grid-template-columns:1fr}.nav .links{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="name" href="index.html">Imam Fikri</a>
+    <div class="links">
+      <a href="index.html#work">Work</a>
+      <a href="story.html#discovery-lab">Case study</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <a class="btn solid" href="mailto:imamfikri350@gmail.com" style="padding:8px 16px;font-size:14px">Email me</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Product demo</div>
+    <h1>Creator Discovery Lab</h1>
+    <p class="lede">The operations platform my team at HeyRCG uses to find creators, decide who to contact, track outreach, report results and keep every brand's content in one place. I researched the manual workflow, then designed, built and kept improving it, starting in March 2026.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">10+</div><div class="l">brands run on it</div></div>
+      <div class="stat"><div class="n">10×</div><div class="l">faster sourcing, outreach, tracking and reporting</div></div>
+      <div class="stat"><div class="n">300+</div><div class="l">new eligible creators added every week</div></div>
+      <div class="stat"><div class="n">5×</div><div class="l">faster content planning with the grid planner</div></div>
+    </div>
+    <div class="note"><span aria-hidden="true">ⓘ</span><span>This is a working replica. The layout and behaviour match the real product; every name, handle, brand and number in it is a placeholder, so no client or creator data is shown.</span></div>
+  </div>
+</section>
+
+<section class="demo-band" aria-label="Interactive demo">
+  <div class="wrap">
+    <p class="hint">Click the tabs and try it: filter the database, approve candidates, switch report periods, reorder the grid.</p>
+    <div class="scroller">
+      <div class="app app-shell" id="app">
+        <div class="topbar">
+          <div class="logo"><span class="mark">CDL</span>Creator Discovery Lab</div>
+          <span class="badge">DEMO DATA</span>
+          <nav class="tabs" role="tablist" aria-label="Product modules">
+            <button role="tab" data-v="database" aria-selected="true">▦ Database</button>
+            <button role="tab" data-v="discovery" aria-selected="false">⌕ Discovery</button>
+            <button role="tab" data-v="report" aria-selected="false">∿ Report</button>
+            <button role="tab" data-v="deliverables" aria-selected="false">▣ Deliverables</button>
+            <button role="tab" data-v="library" aria-selected="false">❒ Content Library</button>
+            <button role="tab" data-v="extension" aria-selected="false">⧉ Chrome Extension</button>
+          </nav>
+          <div class="right">
+            <button class="tb-btn" data-toast="Added to campaign (demo)">＋ Add to Campaign</button>
+            <span class="avatar-me" aria-hidden="true">D</span>
+          </div>
+        </div>
+        <div class="pagehead"><div class="crumb" id="crumb">Operations · Creator pipeline</div><h3 id="vtitle">Creator Database</h3><p id="vsub">Every creator, scored and sorted into what to do next.</p></div>
+
+        <!-- DATABASE -->
+        <div class="view" id="v-database">
+          <div class="card">
+            <h5>Database health</h5>
+            <div class="health-bar" aria-hidden="true">
+              <div style="flex:94;background:#1F7A55"></div><div style="flex:5;background:var(--red)"></div><div style="flex:.6;background:var(--amber)"></div><div style="flex:.4;background:#1c1917"></div>
+            </div>
+            <div class="health-legend"><span><i class="dot" style="background:#1F7A55"></i> Active <b>2,840</b> 94%</span><span><i class="dot" style="background:var(--red)"></i> Not found <b>152</b> 5%</span><span><i class="dot" style="background:var(--amber)"></i> Needs review <b>18</b></span><span><i class="dot" style="background:#1c1917"></i> Unchecked <b>11</b></span></div>
+          </div>
+          <div class="card">
+            <div class="row"><h5 style="margin:0">Outreach queue</h5><span class="muted small">Core &amp; nearby · last 60 days · ranked by score</span><span class="spacer"></span><span class="muted small">refreshed 08:12</span><button class="chip-btn" data-toast="Queue refreshed (demo)">↻ Refresh</button></div>
+            <div class="queue" id="queue"></div>
+            <div class="row small muted">SCORE <span><i class="dot" style="background:#16A34A"></i> 65+ high</span><span><i class="dot" style="background:var(--blue)"></i> 54–64 mid</span><span><i class="dot" style="background:var(--amber)"></i> &lt;54 low</span></div>
+          </div>
+          <div class="quads" id="quads">
+            <button class="quad hot sel" data-q="hot"><div class="big">846</div><b>Available &amp; Hot</b><div class="rule">Score ≥54 · not pitched in 30+ days</div><div class="act">→ Pitch for next brand</div></button>
+            <button class="quad pipe" data-q="pipe"><div class="big">214</div><b>Active Pipeline</b><div class="rule">Score ≥54 · pitched within 30 days</div><div class="act">→ Currently being worked</div></button>
+            <button class="quad warm" data-q="warm"><div class="big">97</div><b>Watch &amp; Warm</b><div class="rule">Score &lt;54 · pitched within 30 days</div><div class="act">→ Monitor progress</div></button>
+            <button class="quad low" data-q="low"><div class="big">3,280</div><b>Low Priority</b><div class="rule">Score &lt;54 · inactive 30+ days</div><div class="act">→ Revisit or drop</div></button>
+          </div>
+          <div class="card filters">
+            <label>TIER <select id="fTier"><option>All</option><option>Nano</option><option>Micro</option><option>Mid</option></select></label>
+            <label>LOCATION <select id="fLoc"><option>All</option><option>Core</option><option>Nearby</option><option>Traveler</option></select></label>
+            <label>BRAND <select id="fBrand"><option>All</option></select></label>
+            <label>STATUS <select id="fStatus"><option>All</option><option>Confirmed</option><option>1st Outreach</option><option>Follow-up</option><option>Interested</option></select></label>
+            <span class="spacer"></span><input class="search" id="fSearch" placeholder="Search name or handle" aria-label="Search creators">
+          </div>
+          <div class="db-grid">
+            <div class="card">
+              <div class="row" style="margin-bottom:6px"><h5 style="margin:0;color:var(--hot)" id="qTitle">Available &amp; Hot</h5><span class="muted small" id="qCount"></span><span class="spacer"></span><button class="chip-btn" data-toast="CSV exported (demo)">⇩ CSV</button></div>
+              <div class="tbl-scroll"><table class="t"><thead><tr><th>NAME</th><th>SCORE ▾</th><th>DAYS</th><th>TIER</th><th>LOCATION</th><th>STATUS</th><th>CATEGORY</th><th>AREA</th><th>BRANDS</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </div>
+            <div class="card" style="display:grid;gap:8px;align-content:start">
+              <div class="row"><h5 style="margin:0">🔥 Priority outreach</h5></div>
+              <div id="pri" style="display:grid;gap:8px"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DISCOVERY -->
+        <div class="view" id="v-discovery" hidden>
+          <div class="card row">
+            <div><b id="dLeft">16</b> <span class="muted">candidates waiting for review</span></div>
+            <span class="muted small">· Follower band 3K–80K · Sources: hashtags, tagged posts, follower graphs of confirmed creators</span>
+            <span class="spacer"></span>
+            <button class="chip-btn on" id="approveAll">Approve all visible</button>
+          </div>
+          <div class="disc-grid" id="disc"></div>
+          <div class="card row small muted"><span>✓ Approved this session: <b id="dOk" style="color:var(--green)">0</b></span><span>✕ Skipped: <b id="dNo">0</b></span><span class="spacer"></span><span>Skipped profiles are cached so they don't come back; unreviewed ones are never discarded.</span></div>
+        </div>
+
+        <!-- REPORT -->
+        <div class="view" id="v-report" hidden>
+          <div class="card row">
+            <div class="seg" role="group" aria-label="Period type"><button class="on">Monthly</button><button>Range</button></div>
+            <label class="small muted" style="display:flex;gap:6px;align-items:center">PERIOD <select id="rPeriod"><option value="0">Nov 2026</option><option value="1">Oct 2026</option><option value="2">Sep 2026</option></select></label>
+            <span class="small muted">BRANDS</span><span id="rBrands" class="row" style="gap:4px"></span>
+            <span class="spacer"></span><button class="gen" data-toast="Report generated (demo)">Generate report</button>
+          </div>
+          <div class="rep-top">
+            <div class="card"><h5>Status breakdown</h5><div class="muted small" style="margin-bottom:8px">All selected brands combined</div><div class="bars" id="rStatus"></div></div>
+            <div class="card"><h5>Conversion rate</h5><div class="muted small">Confirmed ÷ total outreach</div><div class="bigrate" id="rRate"></div><div class="delta" id="rRateD"></div><div class="cmp" id="rRateCmp"></div></div>
+            <div class="card"><h5>Avg followers</h5><div class="muted small">Confirmed creators only</div><div class="bigrate" id="rFol" style="color:var(--green2)"></div><div class="delta" id="rFolD"></div><div class="cmp" id="rFolCmp"></div></div>
+          </div>
+          <div class="rep-3">
+            <div class="card"><h5>Outreach vs confirmed by category</h5><div class="row small muted" style="margin-bottom:8px"><span><i class="dot" style="background:var(--deep)"></i> Outreach</span><span><i class="dot" style="background:#9BC4AC"></i> Confirmed</span></div><div class="bars" id="rCat"></div></div>
+            <div class="card"><h5>Outreach vs confirmed by tier</h5><div class="bars" id="rTier"></div><div class="rates" id="rTierRates"></div></div>
+            <div class="card"><h5>Outreach vs confirmed by location</h5><div class="bars" id="rLoc"></div><div class="rates" id="rLocRates"></div></div>
+          </div>
+          <div class="insight"><span aria-hidden="true">💡</span><span id="rInsight"></span></div>
+        </div>
+
+        <!-- DELIVERABLES -->
+        <div class="view" id="v-deliverables" hidden>
+          <div class="card filters">
+            <label>BRAND <select id="dvBrand"><option>All</option></select></label>
+            <label>TYPE <select id="dvType"><option>All</option><option>Reel</option><option>Story</option><option>Post</option></select></label>
+            <label>USAGE <select id="dvUse"><option>All</option><option>Organic</option><option>Paid</option></select></label>
+            <span class="spacer"></span><span class="muted small"><b id="dvCount"></b> deliverables · indexed automatically from Drive</span>
+          </div>
+          <div class="tiles" id="dvTiles"></div>
+        </div>
+
+        <!-- LIBRARY -->
+        <div class="view" id="v-library" hidden>
+          <div class="lib-grid">
+            <div class="card folders" id="libFolders"></div>
+            <div style="display:grid;gap:12px">
+              <div class="card">
+                <div class="row" style="margin-bottom:10px"><h5 style="margin:0">Grid planner · <span id="gpBrand"></span></h5><span class="muted small">Click two posts to swap them, the way you'd reorder a feed before publishing.</span></div>
+                <div class="plan-wrap">
+                  <div class="planner" id="planner"></div>
+                  <div style="display:grid;gap:10px;font-size:12px;color:#57534e">
+                    <div><b style="color:#1c1917">Linked to the content library</b><br>Each slot pulls from the brand's approved content, so planning never starts from an empty grid.</div>
+                    <div><b style="color:#1c1917">Index in place</b><br>Files stay in the client's own Drive. Folder names don't matter; categories are mapped once per brand.</div>
+                    <div class="row"><button class="chip-btn" id="gpShuffle">Suggest a layout</button><button class="chip-btn" data-toast="Plan shared with the brand team (demo)">Share plan</button></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card"><h5 id="libTitle">Library</h5><div class="tiles lib-tiles" id="libTiles" style="grid-template-columns:repeat(6,1fr)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXTENSION -->
+        <div class="view" id="v-extension" hidden>
+          <div class="ext-wrap">
+            <div class="ig" aria-label="Instagram profile placeholder">
+              <div class="row" style="margin-bottom:10px"><span class="muted small">instagram.com/</span><select id="exProfile" aria-label="Choose a profile"></select><span class="muted small">← try another profile</span></div>
+              <div class="head"><div class="av" id="exAv"></div><div><b id="exHandle" style="font-size:16px"></b><div class="counts" id="exCounts"></div><div class="muted small" id="exBio" style="margin-top:6px"></div></div></div>
+              <div class="grid" id="exGrid"></div>
+            </div>
+            <div class="ext">
+              <div class="eh"><span class="logo"><span class="mark">CDL</span></span>CDL for Instagram</div>
+              <div class="eb">
+                <div class="flag" id="exFlag"></div>
+                <div class="row"><button class="chip-btn on" id="exCapture">⇪ Capture metrics to sheet</button></div>
+                <div><div class="small muted" style="margin-bottom:4px">DM template</div><select id="exTpl" style="width:100%"><option value="0">First outreach · gifted visit</option><option value="1">Follow-up · no reply after 5 days</option><option value="2">Re-pitch · new brand</option></select></div>
+                <textarea id="exMsg" aria-label="Message draft"></textarea>
+                <div class="btns"><button class="p" id="exImprove">✦ Improve with AI</button><button data-toast="Copied to Instagram DM (demo)">Copy to DM</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band stone">
+  <div class="wrap">
+    <h2>What each part does</h2>
+    <p style="margin-top:10px;color:var(--muted);max-width:44em">Each module replaced a manual step the team was doing by hand.</p>
+    <div class="mods">
+      <div class="mod"><div class="k">01 · Discovery</div><h3>Sourcing runs on its own</h3><p>A pipeline crawls hashtags, tagged posts and the followers of confirmed creators, filters to the right follower band and drops candidates into a review queue.</p></div>
+      <div class="mod"><div class="k">02 · Database</div><h3>Who to contact today</h3><p>A score sorts every creator into four groups, each with its rule and next action. A health bar flags dead or stale records before they mislead anyone.</p></div>
+      <div class="mod"><div class="k">03 · Report</div><h3>Reports read live data</h3><p>Conversion by tier, category and location, compared with last month. It's where we learned mid-tier creators convert better than micro.</p></div>
+      <div class="mod"><div class="k">04 · Deliverables</div><h3>Content files itself</h3><p>Creator content is indexed from Drive and tagged by creator, brand and organic or paid use, so "what did they make for us" is one filter.</p></div>
+      <div class="mod"><div class="k">05 · Content Library</div><h3>Every brand, one place</h3><p>Content stays in each client's Drive and is mapped to shared categories. The grid planner links to it and makes feed planning 5× faster.</p></div>
+      <div class="mod"><div class="k">06 · Chrome Extension</div><h3>Work where the work is</h3><p>On Instagram itself: flags creators already contacted, captures metrics to the sheet in one click, and drafts DMs with saved templates and AI.</p></div>
+    </div>
+    <div class="cta">
+      <a class="btn solid" href="story.html#discovery-lab">Read the full case study →</a>
+      <a class="btn" href="index.html">Back to home</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Demo data only. Creator Discovery Lab is an internal HeyRCG tool; this replica uses invented names and numbers.</div></footer>
+
+<script>
+(() => {
+  // ---------- seeded placeholder data ----------
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const COLORS = ['#1F4D3A','#2D6A4F','#B45309','#7C3AED','#0F766E','#BE123C','#1D4ED8','#A16207','#9D174D','#155E75','#4D7C0F','#6D28D9'];
+  const BRANDS = 'ABCDEFGHIJK'.split('').map((l, i) => ({ name: 'Brand ' + l, color: COLORS[i % COLORS.length] }));
+  const TIERS = ['Nano','Micro','Micro','Mid'];
+  const LOCS = ['Core','Core','Nearby','Traveler'];
+  const AREAS = ['Area 1','Area 2','Area 3','Area 4','Area 5'];
+  const CATS = ['Food & Lifestyle','Traveler & Explorer','Fitness & Wellness','Home & Decor','Fashion & Lifestyle','Family & Kids'];
+  const STATUS = ['Confirmed','1st Outreach','Follow-up','Interested'];
+  const QUADS = { hot: 'Available & Hot', pipe: 'Active Pipeline', warm: 'Watch & Warm', low: 'Low Priority' };
+  const initials = n => n.replace('Creator ', '').slice(-2);
+  const av = (c, size) => `<div class="av" style="background:${c.color}${size ? ';width:' + size + 'px;height:' + size + 'px' : ''}">${initials(c.name)}</div>`;
+
+  const creators = Array.from({ length: 64 }, (_, i) => {
+    const q = i < 24 ? 'hot' : i < 40 ? 'pipe' : i < 50 ? 'warm' : 'low';
+    const score = q === 'hot' || q === 'pipe' ? 54 + Math.floor(rnd() * 26) : 30 + Math.floor(rnd() * 23);
+    const n = String(i + 1).padStart(3, '0');
+    return {
+      name: 'Creator ' + n, handle: '@creator.' + n, color: pick(COLORS), q, score,
+      days: q === 'hot' || q === 'low' ? 31 + Math.floor(rnd() * 60) : 2 + Math.floor(rnd() * 27),
+      tier: pick(TIERS), loc: pick(LOCS), area: pick(AREAS), cat: pick(CATS),
+      status: q === 'pipe' ? pick(['1st Outreach','Follow-up','Interested']) : q === 'hot' ? pick(['Confirmed','Confirmed','1st Outreach']) : pick(STATUS),
+      brands: Array.from({ length: 1 + Math.floor(rnd() * 3) }, () => pick(BRANDS)).filter((b, j, a) => a.indexOf(b) === j),
+      followers: 3 + Math.floor(rnd() * 70), er: (1.5 + rnd() * 5).toFixed(1)
+    };
+  });
+
+  const $ = s => document.querySelector(s);
+  const toast = $('#toast'); let tt;
+  const say = m => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 1600); };
+  document.addEventListener('click', e => { const t = e.target.closest('[data-toast]'); if (t) say(t.dataset.toast); });
+
+  // ---------- tabs ----------
+  const TITLES = {
+    database: ['Creator Database', 'Every creator, scored and sorted into what to do next.'],
+    discovery: ['Discovery', 'New candidates found automatically, waiting for a quick yes or no.'],
+    report: ['Report', 'Live performance, compared with last month.'],
+    deliverables: ['Deliverables', 'Everything creators made, attributed to creator, brand and use.'],
+    library: ['Content Library', "Each brand's approved content, plus the grid planner."],
+    extension: ['Chrome Extension', 'The same workflow, on Instagram itself.']
+  };
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'v-' + b.dataset.v);
+    $('#vtitle').textContent = TITLES[b.dataset.v][0]; $('#vsub').textContent = TITLES[b.dataset.v][1];
+  }));
+
+  // ---------- database ----------
+  const ring = s => s >= 65 ? '#16A34A' : s >= 54 ? '#2563EB' : '#D97706';
+  $('#queue').innerHTML = creators.filter(c => c.q === 'hot').sort((a, b) => b.score - a.score).slice(0, 16)
+    .map(c => `<div class="q" style="--ring:${ring(c.score)}" title="${c.handle} · score ${c.score}">${av(c)}<span>${c.handle}</span></div>`).join('');
+  BRANDS.forEach(b => { $('#fBrand').insertAdjacentHTML('beforeend', `<option>${b.name}</option>`); $('#dvBrand').insertAdjacentHTML('beforeend', `<option>${b.name}</option>`); });
+  let curQ = 'hot';
+  const stPill = s => `<span class="pill ${s === 'Confirmed' ? 'ok' : 'out'}">${s}</span>`;
+  function drawRows() {
+    const f = { tier: $('#fTier').value, loc: $('#fLoc').value, brand: $('#fBrand').value, status: $('#fStatus').value, q: $('#fSearch').value.trim().toLowerCase() };
+    const list = creators.filter(c => c.q === curQ && (f.tier === 'All' || c.tier === f.tier) && (f.loc === 'All' || c.loc === f.loc)
+      && (f.brand === 'All' || c.brands.some(b => b.name === f.brand)) && (f.status === 'All' || c.status === f.status)
+      && (!f.q || (c.name + c.handle).toLowerCase().includes(f.q))).sort((a, b) => b.score - a.score);
+    $('#qTitle').textContent = QUADS[curQ];
+    $('#qTitle').style.color = { hot: 'var(--hot)', pipe: 'var(--pipe)', warm: 'var(--warm)', low: 'var(--low)' }[curQ];
+    $('#qCount').textContent = list.length + ' shown (sample)';
+    $('#rows').innerHTML = list.map(c => `<tr><td><div class="who">${av(c, 26)}<div>${c.name}<small>${c.handle}</small></div></div></td>
+      <td class="score">${c.score}</td><td>${c.days}d</td><td><span class="pill ${c.tier.toLowerCase()}">${c.tier}</span></td>
+      <td><span class="pill ${c.loc.toLowerCase()}">${c.loc}</span></td><td>${stPill(c.status)}</td><td>${c.cat}</td><td>${c.area}</td>
+      <td>${c.brands.map(b => `<span class="pill" style="background:${b.color}1a;color:${b.color}">${b.name}</span>`).join(' ')}</td></tr>`).join('')
+      || `<tr><td colspan="9" class="muted" style="padding:18px">No creators match these filters.</td></tr>`;
+  }
+  ['#fTier', '#fLoc', '#fBrand', '#fStatus'].forEach(s => $(s).addEventListener('change', drawRows));
+  $('#fSearch').addEventListener('input', drawRows);
+  document.querySelectorAll('.quad').forEach(b => b.addEventListener('click', () => {
+    curQ = b.dataset.q; document.querySelectorAll('.quad').forEach(x => x.classList.toggle('sel', x === b)); drawRows();
+  }));
+  drawRows();
+  $('#pri').innerHTML = creators.filter(c => c.q === 'hot').sort((a, b) => b.score - a.score).slice(0, 4).map(c => `
+    <div class="pri"><div class="top">${av(c, 34)}<div><b>${c.name}</b><div class="muted small">${c.handle}</div></div><div class="s">${c.score}<small>${c.days}d ago</small></div></div>
+    <div class="row" style="gap:4px"><span class="pill ${c.loc.toLowerCase()}">${c.loc}</span><span class="pill ${c.tier.toLowerCase()}">${c.tier}</span><span class="pill act">⚡ Act now</span></div></div>`).join('');
+
+  // ---------- discovery ----------
+  let ok = 0, no = 0, dn = 200;
+  const cand = () => { dn++; const c = { name: 'Creator ' + dn, handle: '@new.creator.' + dn, color: pick(COLORS), followers: 3 + Math.floor(rnd() * 75), er: (1.5 + rnd() * 6).toFixed(1), cat: pick(CATS), src: pick(['#hashtag search', 'Tagged by Brand ' + pick('ABCDEFGHIJK'.split('')), 'Follows Creator 0' + (10 + Math.floor(rnd() * 80))]) }; return c; };
+  function candCard(c) {
+    const d = document.createElement('div'); d.className = 'cand';
+    d.innerHTML = `<div class="row">${av(c, 38)}<div><b>${c.name}</b><div class="muted small">${c.handle}</div></div></div>
+      <div class="m"><div><b>${c.followers}K</b>followers</div><div><b>${c.er}%</b>eng. rate</div></div>
+      <div class="small">${c.cat}</div><div class="src">Found via ${c.src}</div>
+      <div class="acts"><button class="no">Skip</button><button class="yes">Approve</button></div>`;
+    d.querySelector('.yes').onclick = () => decide(d, true); d.querySelector('.no').onclick = () => decide(d, false);
+    return d;
+  }
+  let left = 16;
+  function decide(d, yes) {
+    yes ? ok++ : no++; left = Math.max(0, left - 1); $('#dOk').textContent = ok; $('#dNo').textContent = no; $('#dLeft').textContent = left;
+    d.classList.add('gone'); setTimeout(() => d.replaceWith(left >= 8 ? candCard(cand()) : document.createElement('div')), 260);
+  }
+  for (let i = 0; i < 8; i++) $('#disc').appendChild(candCard(cand()));
+  $('#approveAll').onclick = () => document.querySelectorAll('#disc .cand:not(.gone)').forEach((d, i) => setTimeout(() => decide(d, true), i * 70));
+
+  // ---------- report ----------
+  const PER = [
+    { out: 412, conf: 49, prev: [386, 41], fol: 31.6, folPrev: 29.8, status: [412, 49, 6, 18, 31] },
+    { out: 386, conf: 41, prev: [352, 39], fol: 29.8, folPrev: 33.1, status: [386, 41, 4, 22, 27] },
+    { out: 352, conf: 39, prev: [318, 30], fol: 33.1, folPrev: 30.2, status: [352, 39, 9, 15, 35] }
+  ];
+  const MON = ['Nov 2026', 'Oct 2026', 'Sep 2026', 'Aug 2026'];
+  const onBrands = new Set(BRANDS.slice(0, 6).map(b => b.name));
+  $('#rBrands').innerHTML = BRANDS.map(b => `<button class="chip-btn${onBrands.has(b.name) ? ' on' : ''}" style="padding:2px 8px;font-size:10.5px" data-b="${b.name}">${b.name.replace('Brand ', '')}</button>`).join('');
+  $('#rBrands').addEventListener('click', e => { const t = e.target.closest('[data-b]'); if (!t) return; onBrands.has(t.dataset.b) ? onBrands.delete(t.dataset.b) : onBrands.add(t.dataset.b); t.classList.toggle('on'); drawReport(); });
+  const bars = (rows, max) => rows.map(([l, o, c]) => `<div class="bar-row"><span>${l}</span><div class="bar-pair"><div class="bar" style="width:${o / max * 100}%"><span class="bar-val" style="margin-left:calc(100% + 4px)">${o}</span></div>${c != null ? `<div class="bar c" style="width:${Math.max(c / max * 100, 1)}%"><span class="bar-val" style="margin-left:calc(100% + 4px)">${c}</span></div>` : ''}</div></div>`).join('');
+  const pct = (a, b) => Math.round(a / b * 100);
+  function drawReport() {
+    const p = PER[$('#rPeriod').value], k = Math.max(onBrands.size, 1) / 6;
+    const s = n => Math.round(n * k);
+    const rate = pct(p.conf, p.out), prev = pct(p.prev[1], p.prev[0]), d = rate - prev;
+    $('#rStatus').innerHTML = bars([['Outreach', s(p.status[0])], ['Confirmed', s(p.status[1])], ['Lost', s(p.status[2])], ['Active / warm', s(p.status[3])], ['No response', s(p.status[4])]], s(p.status[0]) || 1);
+    $('#rRate').textContent = rate + '%'; $('#rRate').style.color = d >= 0 ? 'var(--green2)' : 'var(--red)';
+    $('#rRateD').innerHTML = `<span style="color:${d >= 0 ? 'var(--green2)' : 'var(--red)'}">${d >= 0 ? '↑ +' : '↓ '}${d}%</span> <span class="muted">vs previous month</span>`;
+    const i = +$('#rPeriod').value;
+    $('#rRateCmp').innerHTML = `<div><span>${MON[i]}</span><b>${s(p.conf)} / ${s(p.out)}</b></div><div class="muted"><span>${MON[i + 1]}</span><span>${s(p.prev[1])} / ${s(p.prev[0])}</span></div>`;
+    $('#rFol').textContent = p.fol + 'K'; const fd = (p.fol - p.folPrev).toFixed(1);
+    $('#rFolD').innerHTML = `<span style="color:${fd >= 0 ? 'var(--green2)' : 'var(--red)'}">${fd >= 0 ? '↑ +' : '↓ '}${fd}K</span> <span class="muted">vs previous month</span>`;
+    $('#rFolCmp').innerHTML = `<div><span>${MON[i]}</span><b>${p.fol}K</b></div><div class="muted"><span>${MON[i + 1]}</span><span>${p.folPrev}K</span></div>`;
+    const cat = CATS.map((c, j) => [c.split(' & ')[0], s(p.out * [.3, .2, .16, .14, .12, .08][j]), s(p.conf * [.22, .2, .18, .16, .14, .1][j])]);
+    $('#rCat').innerHTML = bars(cat, cat[0][1] || 1);
+    const tier = [['Micro', s(p.out * .5), s(p.conf * .42)], ['Nano', s(p.out * .3), s(p.conf * .3)], ['Mid', s(p.out * .16), s(p.conf * .26)], ['Macro', s(p.out * .04), s(p.conf * .02)]];
+    $('#rTier').innerHTML = bars(tier, tier[0][1] || 1);
+    $('#rTierRates').innerHTML = tier.slice(0, 3).map(t => `<div><span class="small muted">${t[0]}</span><b>${t[1] ? pct(t[2], t[1]) : 0}%</b></div>`).join('');
+    const loc = [['Nearby', s(p.out * .48), s(p.conf * .46)], ['Core', s(p.out * .32), s(p.conf * .34)], ['Traveler', s(p.out * .2), s(p.conf * .2)]];
+    $('#rLoc').innerHTML = bars(loc, loc[0][1] || 1);
+    $('#rLocRates').innerHTML = loc.map(t => `<div><span class="small muted">${t[0]}</span><b>${t[1] ? pct(t[2], t[1]) : 0}%</b></div>`).join('');
+    $('#rInsight').innerHTML = `<b>Mid-tier creators convert best this period</b> (${tier[2][1] ? pct(tier[2][2], tier[2][1]) : 0}% vs ${tier[0][1] ? pct(tier[0][2], tier[0][1]) : 0}% for micro). Suggested: shift next week's outreach toward mid-tier, and send first messages early in the week, when replies come back fastest.`;
+  }
+  $('#rPeriod').addEventListener('change', drawReport);
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)));
+  drawReport();
+
+  // ---------- deliverables ----------
+  const grad = c => `linear-gradient(150deg, ${c}, ${c}99 55%, #1c191744)`;
+  const deliverables = Array.from({ length: 30 }, (_, i) => {
+    const c = creators[Math.floor(rnd() * 40)], b = pick(BRANDS);
+    return { c, b, type: pick(['Reel', 'Reel', 'Story', 'Post']), use: rnd() > .7 ? 'Paid' : 'Organic', date: (1 + Math.floor(rnd() * 28)) + ' Nov' };
+  });
+  function drawDeliv() {
+    const fb = $('#dvBrand').value, ft = $('#dvType').value, fu = $('#dvUse').value;
+    const list = deliverables.filter(d => (fb === 'All' || d.b.name === fb) && (ft === 'All' || d.type === ft) && (fu === 'All' || d.use === fu));
+    $('#dvCount').textContent = list.length;
+    $('#dvTiles').innerHTML = list.map(d => `<div class="tile"><div class="img" style="background:${grad(d.b.color)}"><span class="type">${d.type.toUpperCase()}</span>${d.type === 'Reel' ? '▶' : d.type === 'Story' ? '◷' : '▢'}<span class="use">${d.use}</span></div>
+      <div class="meta"><b>${d.c.handle}</b><span>${d.b.name} · ${d.date}</span></div></div>`).join('') || '<p class="muted">Nothing matches these filters.</p>';
+  }
+  ['#dvBrand', '#dvType', '#dvUse'].forEach(s => $(s).addEventListener('change', drawDeliv));
+  drawDeliv();
+
+  // ---------- library + grid planner ----------
+  let libBrand = BRANDS[0];
+  const LIBCATS = ['Food & drink', 'Interior', 'People', 'Events', 'Product'];
+  function drawLib() {
+    $('#libFolders').innerHTML = '<div class="small muted" style="padding:2px 10px 6px">BRANDS</div>' + BRANDS.map(b =>
+      `<button class="${b === libBrand ? 'on' : ''}" data-lb="${b.name}"><span><i class="dot" style="background:${b.color}"></i> ${b.name}</span><span class="muted small">${40 + (b.name.charCodeAt(6) * 7) % 120}</span></button>`).join('');
+    $('#gpBrand').textContent = libBrand.name; $('#libTitle').textContent = libBrand.name + ' · approved content';
+    $('#libTiles').innerHTML = LIBCATS.flatMap((cat, i) => [0, 1].map(j => cat)).slice(0, 12).map((cat, i) =>
+      `<div class="tile"><div class="img" style="background:${grad(i % 2 ? libBrand.color : COLORS[(i + 3) % COLORS.length])}"><span class="type">${cat.toUpperCase()}</span></div><div class="meta"><b>${cat}</b><span>Client Drive · indexed</span></div></div>`).join('');
+    drawPlanner();
+  }
+  let plan = [], picked = null;
+  function newPlan() { plan = Array.from({ length: 9 }, (_, i) => ({ c: i % 3 === 1 ? libBrand.color : COLORS[(i * 5 + 2) % COLORS.length], l: pick(LIBCATS), d: (3 + i * 2) + ' Dec' })); }
+  function drawPlanner() {
+    $('#planner').innerHTML = plan.map((p, i) => `<button class="cell${picked === i ? ' picked' : ''}" data-i="${i}" style="background:${grad(p.c)}" aria-label="Slot ${i + 1}: ${p.l}">${p.l}<span class="d">${p.d}</span></button>`).join('');
+  }
+  $('#planner').addEventListener('click', e => {
+    const t = e.target.closest('.cell'); if (!t) return; const i = +t.dataset.i;
+    if (picked === null) picked = i; else { if (picked !== i) { const d1 = plan[picked].d, d2 = plan[i].d; [plan[picked], plan[i]] = [plan[i], plan[picked]]; plan[picked].d = d1; plan[i].d = d2; say('Posts swapped'); } picked = null; }
+    drawPlanner();
+  });
+  $('#gpShuffle').onclick = () => { newPlan(); picked = null; drawPlanner(); say('New layout suggested from the library'); };
+  $('#libFolders').addEventListener('click', e => { const t = e.target.closest('[data-lb]'); if (!t) return; libBrand = BRANDS.find(b => b.name === t.dataset.lb); newPlan(); picked = null; drawLib(); });
+  newPlan(); drawLib();
+
+  // ---------- extension ----------
+  const profiles = [creators[0], creators[30], { name: 'Creator 777', handle: '@creator.777', color: '#155E75', followers: 18, er: '4.2', new: true }];
+  profiles.forEach((p, i) => $('#exProfile').insertAdjacentHTML('beforeend', `<option value="${i}">${p.handle.slice(1)}</option>`));
+  const TPL = [
+    n => `Hi ${n}! I'm with the team at Brand A. We love your content and would like to invite you for a visit on us this month. Would that interest you?`,
+    n => `Hi ${n}, just following up on my last message about a visit to Brand A. Happy to share details if you're interested!`,
+    n => `Hi ${n}! You did a lovely piece for us before. We have a new brand, Brand C, that would suit your style. Open to hearing more?`
+  ];
+  function drawExt() {
+    const p = profiles[$('#exProfile').value];
+    $('#exAv').outerHTML = `<div class="av" id="exAv" style="background:${p.color};width:78px;height:78px;font-size:22px">${initials(p.name)}</div>`;
+    $('#exHandle').textContent = p.handle.slice(1);
+    $('#exCounts').innerHTML = `<span><b>${120 + p.followers * 3}</b> posts</span><span><b>${p.followers}K</b> followers</span><span><b>${(p.followers * 23) % 900 + 300}</b> following</span>`;
+    $('#exBio').textContent = 'Placeholder bio · food, travel and everyday moments';
+    $('#exGrid').innerHTML = Array.from({ length: 9 }, (_, i) => `<div style="background:${grad(COLORS[(i * 7 + p.followers) % COLORS.length])}"></div>`).join('');
+    const f = $('#exFlag');
+    if (p.new) { f.className = 'flag ok'; f.innerHTML = '✓ <b>Not in the database yet.</b> Capture metrics to add this creator.'; }
+    else { f.className = 'flag'; f.innerHTML = `⚑ <b>Already in the database.</b> ${p.status} for ${p.brands.map(b => b.name).join(', ')} · last contact ${p.days} days ago.`; }
+    $('#exMsg').value = TPL[$('#exTpl').value](p.handle.slice(1).split('.')[0] === 'creator' ? p.name : p.name);
+  }
+  $('#exProfile').addEventListener('change', drawExt); $('#exTpl').addEventListener('change', drawExt);
+  $('#exCapture').onclick = () => say('Followers, engagement and last post date saved to the master sheet (demo)');
+  $('#exImprove').onclick = () => {
+    const t = $('#exMsg'); t.value = t.value.replace(/^Hi ([^!,]+)[!,]/, 'Hi $1, hope your week is going well!').replace('We love your content', 'Your recent posts really caught our eye') + ' No pressure either way.';
+    say('Message improved with AI (demo)');
+  };
+  drawExt();
+})();
+</script>
+</body>
+</html>
