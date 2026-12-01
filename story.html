@@ -429,14 +429,10 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
 .opt-a #discovery-lab{padding-top:28px}
 .a-top{display:grid;grid-template-columns:1fr auto;gap:16px 40px;align-items:end;margin-bottom:20px}
 .a-top .exhibit-head{margin:0}
-.a-top .exhibit-head h2{font-size:clamp(32px,4.4vw,48px);margin:6px 0 6px}
+.a-top .exhibit-head h1{letter-spacing:-.02em;line-height:1.08;font-size:clamp(32px,4.4vw,48px);margin:6px 0 6px}
 .a-top .metrics{margin:0;display:flex;gap:28px}
 .a-top .metric{background:none;border:0;border-left:2px solid var(--sage);border-radius:0;padding:0 0 0 14px;max-width:130px}
 .a-top .metric .n{font-size:28px}.a-top .metric .l{font-size:13px;margin-top:2px}
-.a-two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.a-two .intro{border:0;padding:0}
-.a-two .intro>.wrap,.c-two .intro>.wrap{padding:0}
-.a-two .intro h1{font-size:clamp(28px,3.2vw,36px)}
 .acc-list{border-top:1px solid var(--line)}
 .acc{border-bottom:1px solid var(--line)}
 .acc summary{display:grid;grid-template-columns:36px 190px 1fr 20px;gap:12px;align-items:center;padding:18px 4px;cursor:pointer;list-style:none;transition:transform 160ms var(--ease-out)}
@@ -462,7 +458,7 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
 .acc.pointer[open] .acc-body{animation:accin 200ms var(--ease-out)}
 @keyframes accin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (max-width:1000px){.a-top{grid-template-columns:1fr}.a-top .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}}
-@media (max-width:760px){.a-two{grid-template-columns:1fr;gap:28px}.a-top .metrics{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.a-top .metrics{grid-template-columns:1fr 1fr}
   .acc summary{grid-template-columns:28px 1fr 20px}.acc .tease{display:none}.acc-body{grid-template-columns:1fr;gap:14px;padding-left:40px}}
 @media (prefers-reduced-motion:reduce){.acc summary:active{transform:none}.acc .plus::before,.acc .plus::after{transition:none}
   .acc.pointer[open] .acc-body{animation:accfade 150ms ease}@keyframes accfade{from{opacity:0}to{opacity:1}}}
@@ -540,7 +536,7 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
     <div class="a-top">
       <div class="exhibit-head">
       <div class="exhibit-num">Case study 1</div>
-      <h2>Creator Discovery Lab</h2>
+      <h1>Creator Discovery Lab</h1>
       <p class="lede">The platform my team uses to run creator programs. HeyRCG, Bali.</p>
     </div>
       <div class="metrics headline">
@@ -854,48 +850,6 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
         step and no reconciliation between what the team works in and what leadership sees.</p>
       </div>
     </div></div>
-  </div>
-</section>
-<section class="sec a-about" aria-label="About these case studies">
-  <div class="wrap a-two">
-    <div class="intro">
-  <div class="wrap">
-    <div class="eyebrow">Case studies</div>
-    <h1>Two projects in detail: <em>Creator Discovery Lab</em> and Ekta</h1>
-    <p class="lede">
-      I run creator and partner operations for 11 brands at an agency in Bali. Since March I've
-      built the platform the team runs on: creator discovery, a scored creator database, reporting,
-      a deliverables index, a content library and a Chrome extension. Six modules in daily use,
-      built with AI-assisted development and no engineering team.
-    </p>
-
-    <div class="hero-meta">
-      <span class="loc">Bali / Jakarta, Indonesia</span>
-      <span class="loc">Open to remote</span>
-      <span class="loc">Growth &amp; Operations &middot; Product &middot; Automation</span>
-    </div>
-
-    <div class="contact-row">
-      <a class="btn solid" href="mailto:imamfikri350@gmail.com">Get in touch</a>
-      <a class="btn" href="https://www.linkedin.com/in/imamfikri/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="#discovery-lab">See the work</a>
-    </div>
-  </div>
-</div>
-    <div class="narrative">
-      <div class="eyebrow">The short version</div>
-      <h2 style="margin:14px 0 24px">Two projects, built two different ways</h2>
-      <p>
-        Six years in growth, partnerships and product: GoTo, Moka, a national campaign app, now an
-        agency in Bali. In most of these jobs I ended up automating the repetitive part of my own work.
-      </p>
-      <p>
-        <strong>Creator Discovery Lab</strong> is something I built on my own initiative, after three
-        months of doing the work by hand. <strong>Ekta</strong> is the opposite: a product I managed
-        with an in-house engineering team and a fixed election deadline. It logged 500,000+ activities
-        in six months.
-      </p>
-    </div>
   </div>
 </section>
 <section class="sec" id="ekta">
