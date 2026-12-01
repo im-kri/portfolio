@@ -424,9 +424,72 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
   .pop.open,.tip.open{transition:opacity 150ms ease,visibility 0s}
   .toast{transform:none;transition:opacity 150ms ease}
 }
+
+/* ---- Option A: demo first ---- */
+.opt-a #discovery-lab{padding-top:28px}
+.a-top{display:grid;grid-template-columns:1fr auto;gap:16px 40px;align-items:end;margin-bottom:20px}
+.a-top .exhibit-head{margin:0}
+.a-top .exhibit-head h2{font-size:clamp(32px,4.4vw,48px);margin:6px 0 6px}
+.a-top .metrics{margin:0;display:flex;gap:28px}
+.a-top .metric{background:none;border:0;border-left:2px solid var(--sage);border-radius:0;padding:0 0 0 14px;max-width:130px}
+.a-top .metric .n{font-size:28px}.a-top .metric .l{font-size:13px;margin-top:2px}
+.a-two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.a-two .intro{border:0;padding:0}
+.a-two .intro>.wrap,.c-two .intro>.wrap{padding:0}
+.a-two .intro h1{font-size:clamp(28px,3.2vw,36px)}
+.acc-list{border-top:1px solid var(--line)}
+.acc{border-bottom:1px solid var(--line)}
+.acc summary{display:grid;grid-template-columns:36px 190px 1fr 20px;gap:12px;align-items:center;padding:18px 4px;cursor:pointer;list-style:none;transition:transform 160ms var(--ease-out)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:active{transform:scale(.995)}
+.acc .num{font:600 12px/1 Inter,system-ui,sans-serif;color:var(--green2)}
+.acc .nm{font-family:var(--display);font-weight:700;font-size:19px}
+.acc .tease{font-size:14px;color:var(--soft);line-height:1.45}
+.acc[open] .tease{visibility:hidden}
+.acc .plus{position:relative;width:14px;height:14px;justify-self:end}
+.acc .plus::before,.acc .plus::after{content:'';position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--ink);transition:transform 200ms var(--ease-out)}
+.acc .plus::after{transform:rotate(90deg)}
+.acc[open] .plus::after{transform:rotate(0)}
+.acc-body{display:grid;grid-template-columns:1fr 2fr;gap:32px;padding:0 4px 22px 52px}
+.acc-body .prob{font-size:15px;color:var(--soft);line-height:1.55}
+.acc-body .prob b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.acc-body p{color:var(--muted);margin-bottom:12px}
+.acc-body ul{list-style:none;margin:0;padding:0;font-size:15px}
+.acc-body li{position:relative;padding-left:18px;margin-bottom:6px;color:var(--muted)}
+.acc-body li::before{content:"→";position:absolute;left:0;color:var(--green2)}
+.acc-body li b{color:var(--ink)}
+/* opened by pointer only: content settles in; keyboard opening is instant */
+.acc.pointer[open] .acc-body{animation:accin 200ms var(--ease-out)}
+@keyframes accin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (max-width:1000px){.a-top{grid-template-columns:1fr}.a-top .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}}
+@media (max-width:760px){.a-two{grid-template-columns:1fr;gap:28px}.a-top .metrics{grid-template-columns:1fr 1fr}
+  .acc summary{grid-template-columns:28px 1fr 20px}.acc .tease{display:none}.acc-body{grid-template-columns:1fr;gap:14px;padding-left:40px}}
+@media (prefers-reduced-motion:reduce){.acc summary:active{transform:none}.acc .plus::before,.acc .plus::after{transition:none}
+  .acc.pointer[open] .acc-body{animation:accfade 150ms ease}@keyframes accfade{from{opacity:0}to{opacity:1}}}
+
+/* ---- section menu: replaces the top-bar links once the reader is past the opening ---- */
+.chap{scroll-margin-top:84px}
+.rail{display:none}
+@media (min-width:1436px){
+  .rail{position:fixed;z-index:20;top:120px;left:calc((100vw - 1180px) / 2 - 120px);width:128px;display:grid;border-left:1px solid var(--line);
+    opacity:0;visibility:hidden;transform:translateX(-6px);
+    transition:opacity 150ms ease,transform 150ms var(--ease-out),visibility 0s linear 150ms}
+  .railed .rail{opacity:1;visibility:visible;transform:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 0s}
+  .rail a{height:36px;display:flex;align-items:center;padding-left:14px;font-size:14px;line-height:1.2;color:var(--soft);text-decoration:none}
+  .rail a:hover{color:var(--ink)}
+  .rail a[aria-current="true"]{color:var(--ink);font-weight:600}
+  .rail .mark{position:absolute;left:-2px;top:0;width:3px;height:36px;background:var(--green);transition:transform 200ms cubic-bezier(.77,0,.175,1)}
+  header.site .links{transition:opacity 200ms ease,visibility 0s}
+  .railed header.site .links{opacity:0;visibility:hidden;transition:opacity 150ms ease,visibility 0s linear 150ms}
+}
+@media (min-width:1436px) and (prefers-reduced-motion:reduce){
+  .rail,.railed .rail{transform:none}
+  .rail .mark{transition:none}
+}
+
 </style>
 </head>
-<body>
+<body class="opt-a">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
@@ -470,70 +533,23 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
   </div>
 </header>
 
+<nav class="rail" aria-label="Case study sections"><span class="mark" aria-hidden="true"></span><a href="#demo">Demo</a><a href="#at-a-glance">Overview</a><a href="#problem">The problem</a><a href="#modules">Six modules</a><a href="#runs-on-its-own">Runs on its own</a><a href="#ekta">Ekta</a><a href="#how">How I work</a></nav>
 <main>
-<!-- ============ HERO ============ -->
-<div class="intro">
-  <div class="wrap">
-    <div class="eyebrow">Case studies</div>
-    <h1>Two projects in detail: <em>Creator Discovery Lab</em> and Ekta</h1>
-    <p class="lede">
-      I run creator and partner operations for 11 brands at an agency in Bali. Since March I've
-      built the platform the team runs on: creator discovery, a scored creator database, reporting,
-      a deliverables index, a content library and a Chrome extension. Six modules in daily use,
-      built with AI-assisted development and no engineering team.
-    </p>
-
-    <div class="hero-meta">
-      <span class="loc">Bali / Jakarta, Indonesia</span>
-      <span class="loc">Open to remote</span>
-      <span class="loc">Growth &amp; Operations &middot; Product &middot; Automation</span>
-    </div>
-
-    <div class="contact-row">
-      <a class="btn solid" href="mailto:imamfikri350@gmail.com">Get in touch</a>
-      <a class="btn" href="https://www.linkedin.com/in/imamfikri/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="#discovery-lab">See the work</a>
-    </div>
-  </div>
-</div>
-
-<!-- ============ POSITIONING ============ -->
-<section class="sec">
-  <div class="wrap">
-    <div class="narrative">
-      <div class="eyebrow">The short version</div>
-      <h2 style="margin:14px 0 24px">Two projects, built two different ways</h2>
-      <p>
-        Six years in growth, partnerships and product: GoTo, Moka, a national campaign app, now an
-        agency in Bali. In most of these jobs I ended up automating the repetitive part of my own work.
-      </p>
-      <p>
-        <strong>Creator Discovery Lab</strong> is something I built on my own initiative, after three
-        months of doing the work by hand. <strong>Ekta</strong> is the opposite: a product I managed
-        with an in-house engineering team and a fixed election deadline. It logged 500,000+ activities
-        in six months.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ EXHIBIT 01 ============ -->
 <section class="sec" id="discovery-lab">
   <div class="wrap">
-
-    <div class="exhibit-head">
+    <div class="a-top">
+      <div class="exhibit-head">
       <div class="exhibit-num">Case study 1</div>
       <h2>Creator Discovery Lab</h2>
       <p class="lede">The platform my team uses to run creator programs. HeyRCG, Bali.</p>
     </div>
-
-    <div class="metrics headline">
+      <div class="metrics headline">
       <div class="metric"><span class="n">10+</span><span class="l">brands run on it</span></div>
       <div class="metric"><span class="n">10&times;</span><span class="l">faster sourcing to reporting</span></div>
       <div class="metric"><span class="n">300+</span><span class="l">new eligible creators a week</span></div>
       <div class="metric"><span class="n">5&times;</span><span class="l">faster content planning</span></div>
     </div>
-
+    </div>
     <div class="demo-band" id="demo" role="region" aria-label="Interactive product demo">
     <div class="demo-head">
       <p class="hint">Click anything. The numbered pins explain what each screen is for.</p>
@@ -744,17 +760,14 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
       </div>
     </div>
 </div>
-
-    <div class="factbar">
+    <div class="chap" id="at-a-glance"><div class="factbar">
       <div class="fact"><div class="k">Role</div><div class="v">Research → design → build → test → improve</div></div>
       <div class="fact"><div class="k">Team</div><div class="v">Built by me, with AI-assisted development</div></div>
       <div class="fact"><div class="k">Built</div><div class="v">March to November 2026</div></div>
       <div class="fact"><div class="k">Status</div><div class="v">In production, daily use</div></div>
       <div class="fact"><div class="k">Serves</div><div class="v">11 client brands in F&amp;B, fitness, hospitality</div></div>
-    </div>
-
-    <!-- ---- 1. observation ---- -->
-    <div class="narrative">
+    </div></div>
+    <div class="chap" id="problem"><div class="narrative">
       <h3 class="sub">Where the problem came from</h3>
       <p>
         I was hired to do creator outreach, and doing it showed me what was broken. Finding creators in Bali meant browsing Instagram hashtags, tagged posts and
@@ -764,96 +777,61 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
         landed in Drive with no link back to the creator, brand or campaign, so "what did this
         creator make for us" meant asking whoever remembered.
       </p>
-    </div>
-
-    <!-- ---- 4. the build ---- -->
-    <h3 class="sub">The six modules</h3>
-    <p class="sub-lede">Built March to November 2026.</p>
-
-    <div class="metrics three">
+    </div></div>
+    <div class="chap" id="modules"><h3 class="sub">The six modules</h3>
+    <p class="sub-lede">Built March to November 2026.</p><div class="metrics three">
       <div class="metric"><span class="n">6</span><span class="l">Modules shipped to production</span></div>
       <div class="metric"><span class="n">8 mo</span><span class="l">From first line to full operation</span></div>
       <div class="metric"><span class="n">~3k</span><span class="l">Creators under active management</span></div>
-    </div>
-
-    <div class="modules">
-
-      <div class="mod">
-        <h4>Discovery <span>01</span></h4>
-        <div class="prob"><b>Before</b>Hours of manual Instagram scrolling, with the same profiles resurfacing weekly.</div>
-        <p>An automated pipeline crawling hashtags, tagged posts and the follower graphs of confirmed creators, filtering to a target follower band and writing qualified candidates into a review queue.</p>
+    </div><div class="acc-list">
+<details class="acc" open><summary><span class="num">01</span><span class="nm">Discovery</span><span class="tease">Hours of manual Instagram scrolling, with the same profiles resurfacing weekly.</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="acc-body"><div class="prob"><b>Before</b>Hours of manual Instagram scrolling, with the same profiles resurfacing weekly.</div><div><p>An automated pipeline crawling hashtags, tagged posts and the follower graphs of confirmed creators, filtering to a target follower band and writing qualified candidates into a review queue.</p>
         <ul>
           <li>Sourcing happens <b>whether or not anyone opens a laptop</b></li>
           <li>Review turns into a <b>single-screen batch action</b> instead of opening profiles one by one</li>
           <li>Seen profiles cache so they don't resurface, but <b>un-reviewed candidates are never silently discarded</b></li>
-        </ul>
-      </div>
-
-      <div class="mod">
-        <h4>Database <span>02</span></h4>
-        <div class="prob"><b>Before</b>A spreadsheet with 12 statuses and no signal about who was worth chasing.</div>
-        <p>The decision surface. A composite score sorts every creator into four action quadrants, filterable by tier, location, brand, area, category and status, with a live priority queue flagging who to contact now.</p>
+        </ul></div></div></details>
+<details class="acc"><summary><span class="num">02</span><span class="nm">Database</span><span class="tease">A spreadsheet with 12 statuses and no signal about who was worth chasing.</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="acc-body"><div class="prob"><b>Before</b>A spreadsheet with 12 statuses and no signal about who was worth chasing.</div><div><p>The decision surface. A composite score sorts every creator into four action quadrants, filterable by tier, location, brand, area, category and status, with a live priority queue flagging who to contact now.</p>
         <ul>
           <li>Shows <b>who to contact today</b> on one screen</li>
           <li>Continuous health monitoring flags <b>unreachable and stale records</b> before they mislead anyone</li>
           <li>Blocks <b>duplicate outreach</b></li>
-        </ul>
-      </div>
-
-      <div class="mod">
-        <h4>Report <span>03</span></h4>
-        <div class="prob"><b>Before</b>Performance questions answered by hand, from raw data, on request.</div>
-        <p>Conversion analysis by tier, category and location; outreach velocity; single- versus multi-brand retention; per-brand target tracking with the remaining gap stated explicitly.</p>
+        </ul></div></div></details>
+<details class="acc"><summary><span class="num">03</span><span class="nm">Report</span><span class="tease">Performance questions answered by hand, from raw data, on request.</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="acc-body"><div class="prob"><b>Before</b>Performance questions answered by hand, from raw data, on request.</div><div><p>Conversion analysis by tier, category and location; outreach velocity; single- versus multi-brand retention; per-brand target tracking with the remaining gap stated explicitly.</p>
         <ul>
           <li>Reporting moved from <b>manual assembly to always-available</b></li>
           <li>Reads the same records the team works in daily, so <b>there is no second dataset to reconcile</b></li>
           <li>Suggests <b>which creator tier to prioritise</b> and which day to send</li>
-        </ul>
-      </div>
-
-      <div class="mod">
-        <h4>Deliverables <span>04</span></h4>
-        <div class="prob"><b>Before</b>Creator content scattered across Drive with no link to creator, brand or campaign.</div>
-        <p>An indexer that catalogues deliverables automatically, attributes each to a creator, brand and event, and presents them as a browsable visual library with organic-versus-paid usage tracking.</p>
+        </ul></div></div></details>
+<details class="acc"><summary><span class="num">04</span><span class="nm">Deliverables</span><span class="tease">Creator content scattered across Drive with no link to creator, brand or campaign.</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="acc-body"><div class="prob"><b>Before</b>Creator content scattered across Drive with no link to creator, brand or campaign.</div><div><p>An indexer that catalogues deliverables automatically, attributes each to a creator, brand and event, and presents them as a browsable visual library with organic-versus-paid usage tracking.</p>
         <ul>
           <li>New content appears <b>without anyone filing it</b></li>
           <li>Deleted files are detected and removed, so the library <b>never shows content that no longer exists</b></li>
           <li>Finds <b>everything a creator made for a brand</b> with one filter</li>
-        </ul>
-      </div>
-
-      <div class="mod">
-        <h4>Content Library <span>05</span></h4>
-        <div class="prob"><b>Before</b>Client brand archives, in client-owned Drives, each organised differently.</div>
-        <p>An index-in-place catalogue that never copies or moves a file, derives nothing from folder names, and maps each client's own vocabulary onto shared categories.</p>
+        </ul></div></div></details>
+<details class="acc"><summary><span class="num">05</span><span class="nm">Content Library</span><span class="tease">Client brand archives, in client-owned Drives, each organised differently.</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="acc-body"><div class="prob"><b>Before</b>Client brand archives, in client-owned Drives, each organised differently.</div><div><p>An index-in-place catalogue that never copies or moves a file, derives nothing from folder names, and maps each client's own vocabulary onto shared categories.</p>
         <ul>
           <li>Content stays in the client's Drive, with <b>no duplication, no storage cost, no sync</b></li>
           <li>A client reorganising their Drive <b>cannot break the system</b></li>
           <li>New brands onboard through <b>configuration, not code</b></li>
-        </ul>
-      </div>
-
-      <div class="mod">
-        <h4>Chrome Extension <span>06</span></h4>
-        <div class="prob"><b>Before</b>The highest-friction work happened on Instagram itself, outside every tool.</div>
-        <p>A browser extension putting the workflow where the work actually happens: batch metric capture straight to the master sheet, saved DM templates, an AI message improver, and an overlay flagging profiles already in the database.</p>
+        </ul></div></div></details>
+<details class="acc"><summary><span class="num">06</span><span class="nm">Chrome Extension</span><span class="tease">The highest-friction work happened on Instagram itself, outside every tool.</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="acc-body"><div class="prob"><b>Before</b>The highest-friction work happened on Instagram itself, outside every tool.</div><div><p>A browser extension putting the workflow where the work actually happens: batch metric capture straight to the master sheet, saved DM templates, an AI message improver, and an overlay flagging profiles already in the database.</p>
         <ul>
           <li>No more <b>copying numbers from Instagram</b> into the sheet</li>
           <li>Already-contacted creators are <b>flagged on the page itself</b></li>
           <li>Outreach drafted and polished <b>without leaving Instagram</b></li>
-        </ul>
-      </div>
-
-    </div>
-
-    <!-- ---- 5. automation ---- -->
-    <h3 class="sub">What runs on its own</h3>
+        </ul></div></div></details>
+</div></div>
+    <div class="chap" id="runs-on-its-own"><h3 class="sub">What runs on its own</h3>
     <p class="sub-lede">
       Scheduled jobs keep the creator queue full, re-check profile links and index new content,
       so nobody has to remember to.
-    </p>
-
-    <div class="auto-list">
+    </p><div class="auto-list">
       <div class="auto">
         <h4>Sourcing runs through the week</h4>
         <p>The discovery crawl runs on its own through the working week, so the candidate queue is
@@ -875,12 +853,51 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
         <p>Because analysis reads live operational records, there is no reporting cycle, no export
         step and no reconciliation between what the team works in and what leadership sees.</p>
       </div>
-    </div>
-
+    </div></div>
   </div>
 </section>
+<section class="sec a-about" aria-label="About these case studies">
+  <div class="wrap a-two">
+    <div class="intro">
+  <div class="wrap">
+    <div class="eyebrow">Case studies</div>
+    <h1>Two projects in detail: <em>Creator Discovery Lab</em> and Ekta</h1>
+    <p class="lede">
+      I run creator and partner operations for 11 brands at an agency in Bali. Since March I've
+      built the platform the team runs on: creator discovery, a scored creator database, reporting,
+      a deliverables index, a content library and a Chrome extension. Six modules in daily use,
+      built with AI-assisted development and no engineering team.
+    </p>
 
-<!-- ============ EXHIBIT 02 ============ -->
+    <div class="hero-meta">
+      <span class="loc">Bali / Jakarta, Indonesia</span>
+      <span class="loc">Open to remote</span>
+      <span class="loc">Growth &amp; Operations &middot; Product &middot; Automation</span>
+    </div>
+
+    <div class="contact-row">
+      <a class="btn solid" href="mailto:imamfikri350@gmail.com">Get in touch</a>
+      <a class="btn" href="https://www.linkedin.com/in/imamfikri/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="#discovery-lab">See the work</a>
+    </div>
+  </div>
+</div>
+    <div class="narrative">
+      <div class="eyebrow">The short version</div>
+      <h2 style="margin:14px 0 24px">Two projects, built two different ways</h2>
+      <p>
+        Six years in growth, partnerships and product: GoTo, Moka, a national campaign app, now an
+        agency in Bali. In most of these jobs I ended up automating the repetitive part of my own work.
+      </p>
+      <p>
+        <strong>Creator Discovery Lab</strong> is something I built on my own initiative, after three
+        months of doing the work by hand. <strong>Ekta</strong> is the opposite: a product I managed
+        with an in-house engineering team and a fixed election deadline. It logged 500,000+ activities
+        in six months.
+      </p>
+    </div>
+  </div>
+</section>
 <section class="sec" id="ekta">
   <div class="wrap">
 
@@ -934,8 +951,6 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
 
   </div>
 </section>
-
-<!-- ============ HOW I WORK ============ -->
 <section class="sec" id="how">
   <div class="wrap">
 
@@ -1016,7 +1031,6 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
 
   </div>
 </section>
-
 </main>
 
 <!-- ============ CONTACT ============ -->
@@ -1505,6 +1519,27 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
   addEventListener('resize', layout);
   if (document.fonts) document.fonts.ready.then(layout);
   layout();
+})();
+</script>
+<script>
+document.querySelectorAll('.acc summary').forEach(s => s.addEventListener('click', e => s.parentElement.classList.toggle('pointer', e.detail > 0)));
+(() => {
+  const wide = matchMedia('(min-width:1436px)'), body = document.body;
+  const links = [...document.querySelectorAll('.rail a')], mark = document.querySelector('.rail .mark');
+  const targets = links.map(a => document.querySelector(a.getAttribute('href')));
+  const opening = document.querySelector('.a-top');
+  let cur = -1, raf = 0;
+  const update = () => {
+    raf = 0;
+    // swap menus once the title and results have scrolled out of view
+    body.classList.toggle('railed', wide.matches && opening.getBoundingClientRect().bottom < 0);
+    let i = 0; targets.forEach((t, k) => { if (t.getBoundingClientRect().top <= 140) i = k; });
+    if (i === cur) return; cur = i;
+    links.forEach((a, k) => a.setAttribute('aria-current', k === i));
+    mark.style.transform = `translateY(${i * 36}px)`;
+  };
+  addEventListener('scroll', () => { raf = raf || requestAnimationFrame(update); }, { passive: true });
+  wide.addEventListener('change', update); update();
 })();
 </script>
 <style id="media">
