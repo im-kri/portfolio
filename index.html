@@ -90,6 +90,13 @@ header.scrolled{border-bottom-color:var(--line)}
 @keyframes ping{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.8);opacity:0}}
 .grid2{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:6px 12px;font-size:15px}
 
+/* highlights: company wordmarks */
+.marks{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.marks li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s ease,transform .25s var(--ease-out)}
+.marks .wm{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
+.marks .cap{font-size:13px;color:var(--soft)}
+@media (hover:hover) and (pointer:fine){.marks li:hover{border-color:var(--green);transform:translateY(-2px)}}
+
 @media (max-width:720px){
   .nav .links a.l{display:none}
   .grid2{grid-template-columns:minmax(0,1fr);gap:2px}.grid2 span:nth-child(odd){margin-top:8px;font-size:13px}
@@ -99,7 +106,7 @@ header.scrolled{border-bottom-color:var(--line)}
   html{scroll-behavior:auto}
   .js [data-r],.js .ask[data-r]{transform:none;filter:none;transition:opacity .3s ease}
   .js .photo{clip-path:none;transition:none}
-  .bar,.card,.btn,.pick{transition:none}
+  .bar,.card,.btn,.pick,.marks li{transition:none}
   .live::after,.ask .typing i{animation:none}
 }
 </style>
@@ -111,7 +118,7 @@ header.scrolled{border-bottom-color:var(--line)}
 <nav class="wrap nav" aria-label="Main">
 <a href="#top" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;text-decoration:none">Imam Fikri</a>
 <div class="links">
-<a class="l" href="#journey">Journey</a><a class="l" href="#growth">Growth</a><a class="l" href="#wins">Results</a><a class="l" href="#skills">Skills</a>
+<a class="l" href="#highlights">Highlights</a><a class="l" href="#journey">Journey</a><a class="l" href="#growth">Growth</a><a class="l" href="#wins">Results</a><a class="l" href="#skills">Skills</a>
 <a class="btn solid" href="#contact" style="padding:9px 16px;font-size:14px">Get in touch</a>
 </div>
 </nav>
@@ -137,12 +144,27 @@ header.scrolled{border-bottom-color:var(--line)}
 </div>
 </section>
 
-<section aria-label="Results in numbers" class="wrap" style="padding-bottom:clamp(56px,8vw,80px)">
-<div class="row" id="proof" style="background:var(--stone);border-radius:22px;padding:28px;gap:24px">
-<div data-r style="--i:1;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="10" data-suf="+">10+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">brands run on Creator Discovery Lab, the platform I built</p></div>
+<section id="highlights" aria-labelledby="hl-title" class="wrap" style="padding-bottom:clamp(56px,8vw,80px)">
+<div style="background:var(--stone);border-radius:22px;padding:clamp(22px,3.4vw,36px)">
+<p data-r style="--i:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green2)">Highlights</p>
+<h2 id="hl-title" data-r style="--i:1;margin-top:8px">Six years of growth work, in numbers</h2>
+<div class="row" id="proof" style="margin-top:26px;gap:24px">
 <div data-r style="--i:2;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="900" data-suf="+">900+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">confirmed creator collaborations</p></div>
-<div data-r style="--i:3;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="500" data-suf="K+">500K+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">field activities logged in 6 months on the app I managed</p></div>
-<div data-r style="--i:4;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="500" data-suf="+">500+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">partnerships built at GoTo</p></div>
+<div data-r style="--i:3;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="500" data-suf="+">500+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">partnerships built at GoTo</p></div>
+<div data-r style="--i:4;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="500" data-suf="K+">500K+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">field activities logged in 6 months on the app I managed</p></div>
+<div data-r style="--i:5;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="11">11</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">brands run on Creator Discovery Lab, the platform I built</p></div>
+</div>
+<div style="margin-top:30px;padding-top:24px;border-top:1px solid #DEDAD1">
+<p data-r style="--i:1;font-size:14px;color:var(--soft)">Companies I've worked with</p>
+<ul class="marks" data-r style="--i:2">
+<li><span class="wm">GoTo</span><span class="cap">Gojek · Tokopedia, 2020–22</span></li>
+<li><span class="wm">Moka</span><span class="cap">Partnerships</span></li>
+<li><span class="wm">Satu Teknologi Digital</span><span class="cap">Product, Ekta app</span></li>
+<li><span class="wm">Kadin Indonesia</span><span class="cap">Product</span></li>
+<li><span class="wm">HeyRCG</span><span class="cap">Operations, 2025–now</span></li>
+</ul>
+<p data-r style="--i:3;margin-top:16px;font-size:14px;color:var(--muted)">Plus creator programs for 11 F&amp;B, hospitality and lifestyle brands in Bali and Australia.</p>
+</div>
 </div>
 </section>
 
