@@ -103,6 +103,13 @@ header.scrolled{border-bottom-color:var(--line)}
 .marks .cover{position:absolute;inset:0;border-radius:inherit;z-index:1}
 .marks .cover:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .marks .cap{font-size:12.5px;line-height:1.35;color:var(--soft)}
+.marks.brands li.has .wm{position:static;width:auto;height:auto;min-height:0;overflow:visible;clip:auto;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:0}
+/* phones: each list becomes one sideways row that drifts slowly and stops while touched */
+@media (max-width:640px){
+.marks{display:flex;grid-template-columns:none;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1*clamp(22px,3.4vw,36px));margin-right:calc(-1*clamp(22px,3.4vw,36px));padding:2px clamp(22px,3.4vw,36px)}
+.marks::-webkit-scrollbar{display:none}
+.marks li{flex:0 0 136px}
+}
 @media (hover:hover) and (pointer:fine){.marks li:hover{border-color:var(--green);transform:translateY(-2px)}.marks li:hover img{filter:none;opacity:1}}
 
 @media (max-width:720px){
@@ -452,6 +459,45 @@ header.scrolled{border-bottom-color:var(--line)}
     }, { threshold: 0.35 });
     chartIO.observe(document.getElementById('bars'));
   }
+
+  // Logo rows on phones: drift sideways, pause while touched, loop seamlessly
+  const phone = matchMedia('(max-width: 640px)');
+  document.querySelectorAll('.marks').forEach((row) => {
+    if (reduce) return;
+    const items = [...row.children];
+    let cloned = false, paused = false, visible = false, resumeAt = 0, pos = 0;
+    const clone = () => {
+      if (cloned) return; cloned = true;
+      items.forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach((a) => a.tabIndex = -1); row.appendChild(c); });
+    };
+    const hold = () => { paused = true; };
+    const release = () => { paused = false; resumeAt = performance.now() + 2500; pos = row.scrollLeft; };
+    row.addEventListener('touchstart', hold, { passive: true });
+    row.addEventListener('touchend', release, { passive: true });
+    row.addEventListener('pointerdown', hold);
+    row.addEventListener('pointerup', release);
+    row.addEventListener('focusin', hold);
+    row.addEventListener('focusout', release);
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(row);
+    let last = performance.now();
+    const step = (t) => {
+      const dt = Math.min(64, t - last); last = t;
+      if (phone.matches) {
+        clone();
+        if (visible && !paused && t > resumeAt) {
+          pos += dt * 0.03;
+          const half = row.scrollWidth / 2;
+          if (pos >= half) pos -= half;
+          row.scrollLeft = pos;
+        } else if (paused) {
+          const half = row.scrollWidth / 2;
+          if (row.scrollLeft >= half) row.scrollLeft -= half;
+        }
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
 }
 </script>
 </body>
