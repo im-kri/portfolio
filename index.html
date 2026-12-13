@@ -90,6 +90,28 @@ header.scrolled{border-bottom-color:var(--line)}
 @keyframes ping{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.8);opacity:0}}
 .grid2{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:6px 12px;font-size:15px}
 
+/* highlights: logo wall. Drop a file at images/logos/<slug>.png and the logo replaces the text wordmark. */
+.marks{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.marks li{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 12px;min-height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;transition:border-color .2s ease,transform .25s var(--ease-out)}
+/* every logo sits in the same 56px-high slot, in black and white until hover */
+.marks img{display:none;width:100%;max-width:128px;height:56px;object-fit:contain;filter:grayscale(1) contrast(1.15);opacity:.9;transition:filter .25s ease,opacity .25s ease}
+.marks li.has img{display:block}
+.marks li.round img{width:56px;max-width:56px;border-radius:50%}
+.marks.brands li{min-height:100px}.marks.brands li.round img{width:64px;max-width:64px;height:64px}
+.marks .wm{min-height:56px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
+.marks li.has .wm{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip:rect(0 0 0 0)}
+.marks .cover{position:absolute;inset:0;border-radius:inherit;z-index:1}
+.marks .cover:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.marks .cap{font-size:12.5px;line-height:1.35;color:var(--soft)}
+.marks.brands li.has .wm{position:static;width:auto;height:auto;min-height:0;overflow:visible;clip:auto;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:0}
+/* phones: each list becomes one sideways row that drifts slowly and stops while touched */
+@media (max-width:640px){
+.marks{display:flex;grid-template-columns:none;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1*clamp(22px,3.4vw,36px));margin-right:calc(-1*clamp(22px,3.4vw,36px));padding:2px clamp(22px,3.4vw,36px)}
+.marks::-webkit-scrollbar{display:none}
+.marks li{flex:0 0 136px}
+}
+@media (hover:hover) and (pointer:fine){.marks li:hover{border-color:var(--green);transform:translateY(-2px)}.marks li:hover img{filter:none;opacity:1}}
+
 @media (max-width:720px){
   .nav .links a.l{display:none}
   .grid2{grid-template-columns:minmax(0,1fr);gap:2px}.grid2 span:nth-child(odd){margin-top:8px;font-size:13px}
@@ -99,7 +121,7 @@ header.scrolled{border-bottom-color:var(--line)}
   html{scroll-behavior:auto}
   .js [data-r],.js .ask[data-r]{transform:none;filter:none;transition:opacity .3s ease}
   .js .photo{clip-path:none;transition:none}
-  .bar,.card,.btn,.pick{transition:none}
+  .bar,.card,.btn,.pick,.marks li{transition:none}
   .live::after,.ask .typing i{animation:none}
 }
 </style>
@@ -111,7 +133,7 @@ header.scrolled{border-bottom-color:var(--line)}
 <nav class="wrap nav" aria-label="Main">
 <a href="#top" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;text-decoration:none">Imam Fikri</a>
 <div class="links">
-<a class="l" href="#journey">Journey</a><a class="l" href="#growth">Growth</a><a class="l" href="#wins">Results</a><a class="l" href="#skills">Skills</a>
+<a class="l" href="#highlights">Highlights</a><a class="l" href="#journey">Journey</a><a class="l" href="#growth">Growth</a><a class="l" href="#wins">Results</a><a class="l" href="#skills">Skills</a>
 <a class="btn solid" href="#contact" style="padding:9px 16px;font-size:14px">Get in touch</a>
 </div>
 </nav>
@@ -121,8 +143,8 @@ header.scrolled{border-bottom-color:var(--line)}
 <section id="top" class="wrap row" style="padding-top:clamp(36px,6vw,64px);padding-bottom:40px;gap:40px;align-items:center">
 <div style="flex:1 1 440px">
 <p data-r style="--i:0;font-size:14px;color:var(--soft);display:flex;align-items:center;gap:10px"><span class="live" aria-hidden="true"></span>Based in Bali (UTC+8). Working remotely with teams in Indonesia and Australia.</p>
-<h1 data-r style="--i:1;margin-top:16px">I turn good ideas into something real.</h1>
-<p data-r style="--i:2;margin-top:18px;font-size:17px;color:var(--muted);max-width:33em">Six years in growth, partnerships and product, at GoTo, Moka, a national campaign app and now an agency in Bali. This year I built the platform my team uses to run creator programs for 11 brands.</p>
+<h1 data-r style="--i:1;margin-top:16px">Building what matters. Measuring what works.</h1>
+<p data-r style="--i:2;margin-top:18px;font-size:17px;color:var(--muted);max-width:33em">Six years in growth, partnerships and product, at GoTo, Moka, a national campaign app and now an agency in Bali. This year I built the platform my team uses to run creator programs for 12 brands.</p>
 <div data-r class="row" style="--i:3;margin-top:28px;gap:10px">
 <a class="btn solid" href="#wins">See my results <span class="arr" aria-hidden="true">→</span></a>
 <a class="btn" href="https://docs.google.com/document/d/1YkBaGA2-xTdH233ll5CEelQgkALzVCgUfOtSRQ9N1eA/export?format=pdf">Download CV</a>
@@ -137,12 +159,46 @@ header.scrolled{border-bottom-color:var(--line)}
 </div>
 </section>
 
-<section aria-label="Results in numbers" class="wrap" style="padding-bottom:clamp(56px,8vw,80px)">
-<div class="row" id="proof" style="background:var(--stone);border-radius:22px;padding:28px;gap:24px">
-<div data-r style="--i:1;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="10" data-suf="+">10+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">brands run on Creator Discovery Lab, the platform I built</p></div>
+<section id="highlights" aria-labelledby="hl-title" class="wrap" style="padding-bottom:clamp(56px,8vw,80px)">
+<div style="background:var(--stone);border-radius:22px;padding:clamp(22px,3.4vw,36px)">
+<p data-r style="--i:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green2)">Highlights</p>
+<h2 id="hl-title" data-r style="--i:1;margin-top:8px">Six years of growth work, in numbers</h2>
+<div class="row" id="proof" style="margin-top:26px;gap:24px">
 <div data-r style="--i:2;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="900" data-suf="+">900+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">confirmed creator collaborations</p></div>
-<div data-r style="--i:3;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="500" data-suf="K+">500K+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">field activities logged in 6 months on the app I managed</p></div>
-<div data-r style="--i:4;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="500" data-suf="+">500+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">partnerships built at GoTo</p></div>
+<div data-r style="--i:3;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="500" data-suf="+">500+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">partnerships built at GoTo</p></div>
+<div data-r style="--i:4;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="500" data-suf="K+">500K+</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">field activities logged in 6 months on the app I managed</p></div>
+<div data-r style="--i:5;flex:1 1 190px"><div class="num" style="font-size:clamp(30px,3.4vw,38px)" data-count="12">12</div><p style="margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)">brands run on Creator Discovery Lab, the platform I built</p></div>
+</div>
+<div style="margin-top:30px;padding-top:24px;border-top:1px solid #DEDAD1">
+<p data-r style="--i:1;font-size:14px;color:var(--soft)">Companies I've worked at</p>
+<ul class="marks" data-r style="--i:2">
+<li class="logo"><img src="images/logos/moka.png" alt="Moka" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://mokapos.com/en" target="_blank" rel="noopener" aria-label="Moka on website"></a><span class="wm">Moka</span><span class="cap">Partnerships</span></li>
+<li class="logo"><img src="images/logos/goto.png" alt="GoTo" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.gotocompany.com/en" target="_blank" rel="noopener" aria-label="GoTo on website"></a><span class="wm">GoTo</span><span class="cap">2020–22</span></li>
+<li class="logo"><img src="images/logos/gopay.png" alt="GoPay" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://gopay.co.id/" target="_blank" rel="noopener" aria-label="GoPay on website"></a><span class="wm">GoPay</span><span class="cap">GoTo group</span></li>
+<li class="logo"><img src="images/logos/gofood.png" alt="GoFood" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.gojek.com/en-id/gofood" target="_blank" rel="noopener" aria-label="GoFood on website"></a><span class="wm">GoFood</span><span class="cap">GoTo group</span></li>
+<li class="logo"><img src="images/logos/gobiz.png" alt="GoBiz" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.gojek.com/merchant" target="_blank" rel="noopener" aria-label="GoBiz on website"></a><span class="wm">GoBiz</span><span class="cap">GoTo group</span></li>
+<li class="logo"><img src="images/logos/midtrans.png" alt="Midtrans" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://midtrans.com/en" target="_blank" rel="noopener" aria-label="Midtrans on website"></a><span class="wm">Midtrans</span><span class="cap">GoTo group</span></li>
+<li class="logo"><img src="images/logos/selly.png" alt="Selly" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Selly</span><span class="cap">GoTo group</span></li>
+<li class="logo"><img src="images/logos/kadin.png" alt="Kadin Indonesia" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://kadin.id/en/" target="_blank" rel="noopener" aria-label="Kadin Indonesia on website"></a><span class="wm">Kadin Indonesia</span><span class="cap">Product</span></li>
+<li class="logo round"><img src="images/logos/satu-teknologi-digital.png" alt="Satu Teknologi Digital" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Satu Teknologi Digital</span><span class="cap">Product, Ekta app</span></li>
+<li class="logo round"><img src="images/logos/heyrcg.png" alt="HeyRCG" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/heyrcg/" target="_blank" rel="noopener" aria-label="HeyRCG on Instagram"></a><span class="wm">HeyRCG</span><span class="cap">Social media and KOL</span></li>
+</ul>
+<p data-r style="--i:3;margin-top:24px;font-size:14px;color:var(--soft)">Brands I've run creator programs for</p>
+<ul class="marks brands" data-r style="--i:4">
+<li class="logo round"><img src="images/logos/mira-hotel.png" alt="Mira Hotel" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/mirabingin/" target="_blank" rel="noopener" aria-label="Mira Hotel on Instagram"></a><span class="wm">Mira Hotel</span></li>
+<li class="logo round"><img src="images/logos/riviera-cafe.png" alt="Riviera Cafe" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/rivieracafe.cemagi/" target="_blank" rel="noopener" aria-label="Riviera Cafe on Instagram"></a><span class="wm">Riviera Cafe</span></li>
+<li class="logo round"><img src="images/logos/riviera-bistro.png" alt="Riviera Bistro" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/rivierabistro.berawa/" target="_blank" rel="noopener" aria-label="Riviera Bistro on Instagram"></a><span class="wm">Riviera Bistro</span></li>
+<li class="logo round"><img src="images/logos/riviera-trattoria.png" alt="Riviera Trattoria" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/riviera.pererenan/" target="_blank" rel="noopener" aria-label="Riviera Trattoria on Instagram"></a><span class="wm">Riviera Trattoria</span></li>
+<li class="logo round"><img src="images/logos/bettr-bowl.png" alt="Bettr Bowl" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/bettrbowls.bali/" target="_blank" rel="noopener" aria-label="Bettr Bowl on Instagram"></a><span class="wm">Bettr Bowl</span></li>
+<li class="logo round"><img src="images/logos/house-of-kirri.png" alt="House of Kirri" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/houseofkirri/" target="_blank" rel="noopener" aria-label="House of Kirri on Instagram"></a><span class="wm">House of Kirri</span></li>
+<li class="logo round"><img src="images/logos/shady-pig.png" alt="The Shady Pig" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/theshadypigberawa/" target="_blank" rel="noopener" aria-label="The Shady Pig on Instagram"></a><span class="wm">The Shady Pig</span></li>
+<li class="logo round"><img src="images/logos/hookahplace.png" alt="HookahPlace" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/hookahplace_canggu/" target="_blank" rel="noopener" aria-label="HookahPlace on Instagram"></a><span class="wm">HookahPlace</span></li>
+<li class="logo round"><img src="images/logos/rally.png" alt="Rally by The Court" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/rallybythecourt/" target="_blank" rel="noopener" aria-label="Rally by The Court on Instagram"></a><span class="wm">Rally by The Court</span></li>
+<li class="logo round"><img src="images/logos/after-dark.png" alt="After Dark" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/afterdarkbali_/" target="_blank" rel="noopener" aria-label="After Dark on Instagram"></a><span class="wm">After Dark</span></li>
+<li class="logo round"><img src="images/logos/body-love.png" alt="Body Love" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/bodylove.bali/" target="_blank" rel="noopener" aria-label="Body Love on Instagram"></a><span class="wm">Body Love</span></li>
+<li class="logo round"><img src="images/logos/al-pastor.png" alt="Al Pastor" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><a class="cover" href="https://www.instagram.com/alpastorbali/" target="_blank" rel="noopener" aria-label="Al Pastor on Instagram"></a><span class="wm">Al Pastor</span></li>
+</ul>
+</div>
 </div>
 </section>
 
@@ -165,7 +221,7 @@ header.scrolled{border-bottom-color:var(--line)}
 <div style="flex:1 1 200px;border-left:3px solid var(--sage);padding-left:20px"><div class="num" style="font-size:34px">500K+</div><p style="margin-top:6px;font-size:14px;color:var(--muted)">field activities logged in 6 months</p></div>
 </div>
 <div role="tabpanel" id="ch2" aria-labelledby="tab2" class="row" style="background:#fff;border-radius:18px;padding:24px;gap:20px 36px;align-items:center">
-<div style="flex:2 1 400px"><p style="font-size:16px">Joined HeyRCG to run creator outreach, then built the platform that now runs it for 11 brands. I also run an affiliate program for an Australian brand.</p><ul style="margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:15px"><li>Creator sourcing, outreach and tracking in one platform</li><li>Discount codes synced to Shopify orders in one dashboard</li><li>An affiliate program for an Australian home fragrance brand</li></ul></div>
+<div style="flex:2 1 400px"><p style="font-size:16px">Joined HeyRCG to run creator outreach, then built the platform that now runs it for 12 brands. I also run an affiliate program for an Australian brand.</p><ul style="margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:15px"><li>Creator sourcing, outreach and tracking in one platform</li><li>Discount codes synced to Shopify orders in one dashboard</li><li>An affiliate program for an Australian home fragrance brand</li></ul></div>
 <div style="flex:1 1 200px;border-left:3px solid var(--sage);padding-left:20px"><div class="num" style="font-size:34px">10×</div><p style="margin-top:6px;font-size:14px;color:var(--muted)">faster outreach work after the platform</p></div>
 </div>
 </div>
@@ -181,9 +237,9 @@ header.scrolled{border-bottom-color:var(--line)}
 <div role="tablist" aria-label="Measure" class="row" style="gap:8px" id="metricTabs"></div>
 <div style="margin-top:24px;display:flex;flex-direction:column;gap:16px" id="bars">
 <div><div class="row" style="justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)"><span>2025, before the system</span><span id="mA" style="font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">3</span></div><div style="margin-top:6px;height:24px;background:var(--stone);border-radius:7px;overflow:hidden"><div id="bA" class="bar" style="height:100%;width:27%;background:#9DB8A9;border-radius:7px"></div></div></div>
-<div><div class="row" style="justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)"><span>2026, with the system</span><span id="mB" style="font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">11</span></div><div style="margin-top:6px;height:24px;background:var(--stone);border-radius:7px;overflow:hidden"><div id="bB" class="bar" style="height:100%;width:100%;background:var(--green);border-radius:7px"></div></div></div>
+<div><div class="row" style="justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)"><span>2026, with the system</span><span id="mB" style="font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">12</span></div><div style="margin-top:6px;height:24px;background:var(--stone);border-radius:7px;overflow:hidden"><div id="bB" class="bar" style="height:100%;width:100%;background:var(--green);border-radius:7px"></div></div></div>
 </div>
-<div class="row" style="margin-top:18px;align-items:baseline;gap:4px 12px" aria-live="polite" id="mSummary"><span id="mChange" class="num" style="font-size:28px">3.7×</span><span id="mNote" style="font-size:14px;color:var(--muted)">more brands served</span></div>
+<div class="row" style="margin-top:18px;align-items:baseline;gap:4px 12px" aria-live="polite" id="mSummary"><span id="mChange" class="num" style="font-size:28px">4×</span><span id="mNote" style="font-size:14px;color:var(--muted)">more brands served</span></div>
 </div>
 <div data-r class="dark" style="--i:4;flex:2 1 300px;border-radius:18px;padding:22px;display:flex;flex-direction:column">
 <h3 style="font-size:17px">585 visits across 11 brands in 2026</h3>
@@ -238,7 +294,7 @@ header.scrolled{border-bottom-color:var(--line)}
 <div data-r class="card" style="--i:2;flex:1 1 230px;border:1px solid #2C5A46;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:17px">Growth operations</h3><p style="font-size:15px;color:#D5E3DA">Set up the sourcing, outreach, tracking and attribution behind a growth program.</p><p style="margin-top:auto;padding-top:10px;font-size:13px;color:#A9C4B5">10+ brands · ~16% outreach conversion</p></div>
 <div data-r class="card" style="--i:3;flex:1 1 230px;border:1px solid #2C5A46;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:17px">Partnerships</h3><p style="font-size:15px;color:#D5E3DA">Find partners, agree the terms, and track what each one brings in.</p><p style="margin-top:auto;padding-top:10px;font-size:13px;color:#A9C4B5">500+ partners at GoTo · 900+ creator collaborations</p></div>
 <div data-r class="card" style="--i:4;flex:1 1 230px;border:1px solid #2C5A46;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:17px">Project &amp; product delivery</h3><p style="font-size:15px;color:#D5E3DA">Write the requirements, run the team and stakeholders, and ship to a deadline.</p><p style="margin-top:auto;padding-top:10px;font-size:13px;color:#A9C4B5">National-scale app launched against a fixed deadline</p></div>
-<div data-r class="card" style="--i:5;flex:1 1 230px;border:1px solid #2C5A46;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:17px">Automation with AI tools</h3><p style="font-size:15px;color:#D5E3DA">Build internal tools with AI-assisted development: Apps Script, Shopify apps, Chrome extensions.</p><p style="margin-top:auto;padding-top:10px;font-size:13px;color:#A9C4B5">Used daily for 11 brands, near-zero running cost</p></div>
+<div data-r class="card" style="--i:5;flex:1 1 230px;border:1px solid #2C5A46;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:17px">Automation with AI tools</h3><p style="font-size:15px;color:#D5E3DA">Build internal tools with AI-assisted development: Apps Script, Shopify apps, Chrome extensions.</p><p style="margin-top:auto;padding-top:10px;font-size:13px;color:#A9C4B5">Used daily for 12 brands, near-zero running cost</p></div>
 </div>
 </div>
 </section>
@@ -349,10 +405,10 @@ header.scrolled{border-bottom-color:var(--line)}
 
   // Growth chart
   const metrics = [
-    { name: 'Brands served', a: 3, b: 11, fmt: (v) => String(v), change: '3.7×', note: 'more brands served' },
+    { name: 'Brands served', a: 3, b: 12, fmt: (v) => String(v), change: '4×', note: 'more brands served' },
     { name: 'Creators reached', a: 1475, b: 2350, fmt: (v) => v.toLocaleString('en-US'), change: '+59%', note: 'unique creators contacted' },
     { name: 'Visits per month', a: 44, b: 65, fmt: (v) => '~' + v, change: '+49%', note: 'confirmed creator visits each month' },
-    { name: 'Conversion rate', a: 17.2, b: 16.4, fmt: (v) => v + '%', change: 'Held steady', note: 'outreach to confirmed, while brands nearly quadrupled' },
+    { name: 'Conversion rate', a: 17.2, b: 16.4, fmt: (v) => v + '%', change: 'Held steady', note: 'outreach to confirmed, while brands quadrupled' },
   ];
   const box = document.getElementById('metricTabs');
   let current = 0, chartSeen = reduce;
@@ -403,6 +459,45 @@ header.scrolled{border-bottom-color:var(--line)}
     }, { threshold: 0.35 });
     chartIO.observe(document.getElementById('bars'));
   }
+
+  // Logo rows on phones: drift sideways, pause while touched, loop seamlessly
+  const phone = matchMedia('(max-width: 640px)');
+  document.querySelectorAll('.marks').forEach((row) => {
+    if (reduce) return;
+    const items = [...row.children];
+    let cloned = false, paused = false, visible = false, resumeAt = 0, pos = 0;
+    const clone = () => {
+      if (cloned) return; cloned = true;
+      items.forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach((a) => a.tabIndex = -1); row.appendChild(c); });
+    };
+    const hold = () => { paused = true; };
+    const release = () => { paused = false; resumeAt = performance.now() + 2500; pos = row.scrollLeft; };
+    row.addEventListener('touchstart', hold, { passive: true });
+    row.addEventListener('touchend', release, { passive: true });
+    row.addEventListener('pointerdown', hold);
+    row.addEventListener('pointerup', release);
+    row.addEventListener('focusin', hold);
+    row.addEventListener('focusout', release);
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(row);
+    let last = performance.now();
+    const step = (t) => {
+      const dt = Math.min(64, t - last); last = t;
+      if (phone.matches) {
+        clone();
+        if (visible && !paused && t > resumeAt) {
+          pos += dt * 0.03;
+          const half = row.scrollWidth / 2;
+          if (pos >= half) pos -= half;
+          row.scrollLeft = pos;
+        } else if (paused) {
+          const half = row.scrollWidth / 2;
+          if (row.scrollLeft >= half) row.scrollLeft -= half;
+        }
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
 }
 </script>
 </body>
