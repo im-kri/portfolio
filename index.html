@@ -91,19 +91,15 @@ header.scrolled{border-bottom-color:var(--line)}
 .grid2{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:6px 12px;font-size:15px}
 
 /* highlights: logo wall. Drop a file at images/logos/<slug>.png and the logo replaces the text wordmark. */
-.marks{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.marks.brands{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-.marks li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:border-color .2s ease,transform .25s var(--ease-out)}
-.marks.brands li{align-items:center;text-align:center;min-height:84px}
-.marks .wm{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
-.marks.brands .wm{font-size:16px}
-.marks .cap{font-size:13px;color:var(--soft)}
-.marks img{display:none;max-width:100%;max-height:40px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .25s ease,opacity .25s ease}
+.marks{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.marks li{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 12px;min-height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;transition:border-color .2s ease,transform .25s var(--ease-out)}
+/* every logo sits in the same 56px-high slot, in black and white until hover */
+.marks img{display:none;width:100%;max-width:128px;height:56px;object-fit:contain;filter:grayscale(1);opacity:.85;transition:filter .25s ease,opacity .25s ease}
 .marks li.has img{display:block}
-/* Instagram profile pictures: round, in colour, with the name kept under them */
-.marks li.round img{width:56px;height:56px;max-height:none;border-radius:50%;filter:none;opacity:1}
-.marks li.round.has .wm{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:14px}
-.marks li.has .wm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.marks li.round img{width:56px;max-width:56px;border-radius:50%}
+.marks .wm{min-height:56px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
+.marks li.has .wm{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip:rect(0 0 0 0)}
+.marks .cap{font-size:12.5px;line-height:1.35;color:var(--soft)}
 @media (hover:hover) and (pointer:fine){.marks li:hover{border-color:var(--green);transform:translateY(-2px)}.marks li:hover img{filter:none;opacity:1}}
 
 @media (max-width:720px){
@@ -177,9 +173,9 @@ header.scrolled{border-bottom-color:var(--line)}
 <li class="logo"><img src="images/logos/satu-teknologi-digital.png" alt="Satu Teknologi Digital" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Satu Teknologi Digital</span><span class="cap">Product, Ekta app</span></li>
 <li class="logo round"><img src="images/logos/heyrcg.png" alt="HeyRCG" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">HeyRCG</span><span class="cap">Operations, 2025–now</span></li>
 </ul>
-<p data-r style="--i:3;margin-top:24px;font-size:14px;color:var(--soft)">Brands I run creator programs for, on Creator Discovery Lab</p>
+<p data-r style="--i:3;margin-top:24px;font-size:14px;color:var(--soft)">Brands I've run creator programs for</p>
 <ul class="marks brands" data-r style="--i:4">
-<li class="logo"><img src="images/logos/mira-hotel.png" alt="Mira Hotel" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Mira Hotel</span></li>
+<li class="logo round"><img src="images/logos/mira-hotel.png" alt="Mira Hotel" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Mira Hotel</span></li>
 <li class="logo round"><img src="images/logos/riviera-cafe.png" alt="Riviera Cafe" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Riviera Cafe</span></li>
 <li class="logo round"><img src="images/logos/riviera-bistro.png" alt="Riviera Bistro" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Riviera Bistro</span></li>
 <li class="logo round"><img src="images/logos/riviera-trattoria.png" alt="Riviera Trattoria" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Riviera Trattoria</span></li>
@@ -187,8 +183,10 @@ header.scrolled{border-bottom-color:var(--line)}
 <li class="logo round"><img src="images/logos/house-of-kirri.png" alt="House of Kirri" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">House of Kirri</span></li>
 <li class="logo round"><img src="images/logos/shady-pig.png" alt="The Shady Pig" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">The Shady Pig</span></li>
 <li class="logo round"><img src="images/logos/hookahplace.png" alt="HookahPlace" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">HookahPlace</span></li>
-<li class="logo"><img src="images/logos/rally.png" alt="Rally" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Rally</span></li>
+<li class="logo round"><img src="images/logos/rally.png" alt="Rally by The Court" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Rally by The Court</span></li>
 <li class="logo round"><img src="images/logos/after-dark.png" alt="After Dark" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">After Dark</span></li>
+<li class="logo round"><img src="images/logos/body-love.png" alt="Body Love" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Body Love</span></li>
+<li class="logo round"><img src="images/logos/al-pastor.png" alt="Al Pastor" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span class="wm">Al Pastor</span></li>
 </ul>
 </div>
 </div>
