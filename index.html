@@ -117,6 +117,12 @@ header.scrolled{border-bottom-color:var(--line)}
 .marks::-webkit-scrollbar{display:none}
 .marks li{flex:0 0 136px}
 }
+/* desktop: the brands row drifts sideways too, and stops while the mouse is on it */
+@media (min-width:641px){
+.marks.brands.moving{display:flex;overflow-x:auto;scrollbar-width:none;padding:4px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marks.brands.moving::-webkit-scrollbar{display:none}
+.marks.brands.moving li{flex:0 0 160px}
+}
 @media (hover:hover) and (pointer:fine){.marks li:hover{border-color:var(--green);transform:translateY(-2px)}.marks li:hover img{filter:none;opacity:1}}
 
 @media (max-width:720px){
@@ -476,6 +482,8 @@ header.scrolled{border-bottom-color:var(--line)}
   document.querySelectorAll('.marks').forEach((row) => {
     if (reduce) return;
     const items = [...row.children];
+    const always = row.classList.contains('brands');
+    if (always) row.classList.add('moving');
     let cloned = false, paused = false, visible = false, resumeAt = 0, pos = 0;
     const clone = () => {
       if (cloned) return; cloned = true;
@@ -489,11 +497,13 @@ header.scrolled{border-bottom-color:var(--line)}
     row.addEventListener('pointerup', release);
     row.addEventListener('focusin', hold);
     row.addEventListener('focusout', release);
+    row.addEventListener('mouseenter', hold);
+    row.addEventListener('mouseleave', () => { paused = false; resumeAt = performance.now() + 400; pos = row.scrollLeft; });
     new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(row);
     let last = performance.now();
     const step = (t) => {
       const dt = Math.min(64, t - last); last = t;
-      if (phone.matches) {
+      if (phone.matches || always) {
         clone();
         if (visible && !paused && t > resumeAt) {
           pos += dt * 0.03;
