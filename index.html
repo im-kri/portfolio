@@ -94,9 +94,10 @@ header.scrolled{border-bottom-color:var(--line)}
 .marks{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .marks li{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 12px;min-height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;transition:border-color .2s ease,transform .25s var(--ease-out)}
 /* every logo sits in the same 56px-high slot, in black and white until hover */
-.marks img{display:none;width:100%;max-width:128px;height:56px;object-fit:contain;filter:grayscale(1);opacity:.85;transition:filter .25s ease,opacity .25s ease}
+.marks img{display:none;width:100%;max-width:128px;height:56px;object-fit:contain;filter:grayscale(1) contrast(1.15);opacity:.9;transition:filter .25s ease,opacity .25s ease}
 .marks li.has img{display:block}
 .marks li.round img{width:56px;max-width:56px;border-radius:50%}
+.marks.brands li{min-height:100px}.marks.brands li.round img{width:64px;max-width:64px;height:64px}
 .marks .wm{min-height:56px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
 .marks li.has .wm{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip:rect(0 0 0 0)}
 .marks .cap{font-size:12.5px;line-height:1.35;color:var(--soft)}
