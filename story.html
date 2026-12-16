@@ -483,18 +483,17 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
   .rail .mark{transition:none}
 }
 
-#affiliate .factbar{grid-template-columns:repeat(4,1fr);margin:0 0 40px}
-.stages{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 48px;padding:0;counter-reset:st}
-.stages li{counter-increment:st;display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;color:var(--ink)}
-.stages li::before{content:counter(st);font-family:var(--display);font-weight:700;font-size:13px;color:var(--green2)}
+.stages{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;counter-reset:st}
+.stages li{counter-increment:st;display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px}
+.stages li::before{content:counter(st,decimal-leading-zero);font:600 12px/1 Inter,system-ui,sans-serif;color:var(--green2)}
 .stages li.end{background:var(--sage);border-color:var(--sage);color:var(--deep);font-weight:600}
-.kshot{margin:8px 0 40px}
-.kshot img{display:block;width:100%;height:auto}
-.kshot.tall{max-width:520px}
-.kshot figcaption{margin-top:12px;font-size:14px;color:var(--soft)}
-#affiliate .metrics{margin:0 0 48px}
-@media (max-width:1000px){#affiliate .factbar{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:760px){#affiliate .factbar{grid-template-columns:1fr 1fr}}
+.k-hero{margin-top:36px}
+.k-img{display:block;width:100%;height:auto}
+.k-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start;margin-top:56px}
+.k-split .frame{position:sticky;top:96px}
+.k-decisions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media (max-width:1000px){.k-split{grid-template-columns:1fr}.k-split .frame{position:static;max-width:520px}}
+@media (max-width:760px){.k-decisions{grid-template-columns:1fr}.k-pre{display:none}}
 </style>
 </head>
 <body class="opt-a">
@@ -868,121 +867,109 @@ footer.contact{padding:clamp(56px,8vw,88px) 0;text-align:center;font-size:16px;c
 <section class="sec" id="affiliate">
   <div class="wrap">
 
-    <div class="exhibit-head">
-      <div class="exhibit-num">Case study 2</div>
-      <h2>kirri Keyholders</h2>
-      <p class="lede" style="font-size:1.05rem">
-        The creator affiliate program for kirri, an Australian luxury home fragrance brand. A gifting
-        program rebuilt as a commission-based program, run end to end on Shopify, Google Sheets and
-        GoHighLevel, and managed from one dashboard.
-      </p>
+    <div class="a-top">
+      <div class="exhibit-head">
+        <div class="exhibit-num">Case study 2</div>
+        <h2>kirri Keyholders</h2>
+        <p class="lede">The creator affiliate program for kirri, an Australian luxury home fragrance brand. Remote.</p>
+      </div>
+      <div class="metrics headline">
+        <div class="metric"><span class="n">164K</span><span class="l">views on creator content</span></div>
+        <div class="metric"><span class="n">627K</span><span class="l">combined creator reach</span></div>
+        <div class="metric"><span class="n">500+</span><span class="l">Australian creators reached by DM</span></div>
+        <div class="metric"><span class="n">22</span><span class="l">lifecycle emails, 8 workflows</span></div>
+      </div>
     </div>
 
-    <div class="factbar">
+    <div class="ext-band k-hero">
+      <h3 class="ext-title">One dashboard runs the program</h3>
+      <p style="margin-top:6px;font-size:14.5px;color:var(--soft)">Applicants, Keyholders, content, outreach and commission in one place, embedded in GoHighLevel.</p>
+      <div class="frame">
+        <div class="chrome">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span><span class="k-pre">kirri Keyholders · </span><b>Applicants</b></span></div>
+          <span class="demo-badge">Sample applicants</span>
+        </div>
+        <img class="k-img" src="images/kirri/dashboard-applicants.jpg" alt="The Applicants page of the kirri Keyholders dashboard: a queue of applicants with audience, niche, location and rule check, and a detail card with the applicant's answers" width="1600" height="775">
+      </div>
+    </div>
+
+    <div class="chap"><div class="factbar">
       <div class="fact"><div class="k">Role</div><div class="v">Project manager and builder</div></div>
       <div class="fact"><div class="k">Team</div><div class="v">HeyRCG, working with kirri's team</div></div>
-      <div class="fact"><div class="k">Window</div><div class="v">Jul 2026 – now, remote</div></div>
-      <div class="fact"><div class="k">Stack</div><div class="v">Shopify, GoHighLevel, Apps Script</div></div>
-    </div>
+      <div class="fact"><div class="k">Built</div><div class="v">July 2026 to now</div></div>
+      <div class="fact"><div class="k">Status</div><div class="v">Live, taking applications</div></div>
+      <div class="fact"><div class="k">Stack</div><div class="v">Shopify, Apps Script, GoHighLevel</div></div>
+    </div></div>
 
-    <div class="metrics">
-      <div class="metric"><span class="n hi">164K</span><span class="l">Views on creator content in the first three months, at a 4% engagement rate</span></div>
-      <div class="metric"><span class="n">627K</span><span class="l">Combined audience of the creators who posted</span></div>
-      <div class="metric"><span class="n">336</span><span class="l">Creators contacted through the outreach pipeline</span></div>
-      <div class="metric"><span class="n">22</span><span class="l">Lifecycle emails across 8 automated workflows</span></div>
-    </div>
-
-    <div class="narrative">
-      <h3 class="sub first">The problem</h3>
+    <div class="chap"><div class="narrative">
+      <h3 class="sub first">Where the problem came from</h3>
       <p>
         kirri gifted product to 36 creators in exchange for content. The content was good, but the
         program produced 9 trackable sales in four months, and every new creator added product cost
-        with nothing to measure against it.
+        with nothing to measure it against.
       </p>
-
-      <h3 class="sub">The reframe</h3>
       <p>
         Gifting pays up front for content. A commission pays after a sale. I redesigned the program
         so <strong>cost scales with revenue</strong>: every accepted creator, a Keyholder, gets their
         own discount code, their audience gets a discount, and the creator earns commission on every
         order the code brings in. Five sales unlock Partner status and a higher rate.
       </p>
-
-      <h3 class="sub">What I built</h3>
-      <p>
-        Three systems, each with one job. <strong>Shopify</strong> holds the store and the codes.
-        <strong>Google Sheets with Apps Script</strong> is the source of truth: it creates a code for
-        each accepted creator, syncs paid orders, and calculates commission on net sales with a
-        30-day hold for refunds. <strong>GoHighLevel</strong> holds the contacts, the creator pipeline
-        and eight workflows that carry 22 lifecycle emails I wrote and built, from application to
-        first sale to Partner.
-      </p>
-    </div>
+    </div></div>
 
     <ol class="stages" aria-label="A creator's path through the program">
       <li>Applies</li><li>Accepted</li><li>Gets a code</li><li>First sale</li><li class="end">Partner</li>
     </ol>
 
-    <div class="narrative">
-      <h3 class="sub first">One dashboard runs the program</h3>
-      <p>
-        I built a dashboard, embedded in GoHighLevel, where the whole program is managed in one place
-        instead of across a store admin, a spreadsheet and a CRM.
-      </p>
-      <p>
-        <strong>Work:</strong> new applicants arrive pre-screened against the program's rules. Each
-        card shows their audience, niche, location and why they want to work with kirri in their own
-        words. Accept, waitlist or decline takes one click or one key, and the decision goes straight
-        to the pipeline, which creates the creator's code and starts their emails. Brand
-        collaboration enquiries land in the same queue.
-      </p>
-      <p>
-        <strong>Report:</strong> every Keyholder with their code, orders and commission; the content
-        creators posted, with views and engagement; the outreach funnel from first message to
-        confirmed creator; and a weekly scorecard emailed to kirri every Thursday without anyone
-        compiling it.
-      </p>
-    </div>
+    <div class="chap"><h3 class="sub">What I built</h3>
+    <p class="sub-lede">Four parts, each with one job.</p>
+    <div class="acc-list">
+<details class="acc" open><summary><span class="num">01</span><span class="nm">Dashboard</span><span class="tease">Decisions and reporting spread across a store admin, a spreadsheet and a CRM.</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="acc-body"><div class="prob"><b>Before</b>Decisions and reporting spread across a store admin, a spreadsheet and a CRM.</div><div><p>A dashboard embedded in GoHighLevel where the whole program is run, from the first application to the weekly report.</p>
+  <ul>
+    <li>Applicants arrive <b>pre-screened against the program's rules</b>, with their audience, niche, location and why they want to work with kirri</li>
+    <li>Accept, waitlist or decline takes <b>one click or one key</b>, and the decision goes straight to the pipeline</li>
+    <li>Every Keyholder's <b>code, orders and commission</b>, the content creators posted, and the outreach funnel</li>
+    <li>A <b>weekly scorecard</b> emailed to kirri every Thursday without anyone compiling it</li>
+  </ul></div></div></details>
+<details class="acc"><summary><span class="num">02</span><span class="nm">Commission engine</span><span class="tease">Sales could only be credited to a creator by someone checking orders by hand.</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="acc-body"><div class="prob"><b>Before</b>Sales could only be credited to a creator by someone checking orders by hand.</div><div><p>Google Sheets with Apps Script as the source of truth, reading Shopify and writing to GoHighLevel.</p>
+  <ul>
+    <li>Creates a <b>unique Shopify code</b> for every accepted creator</li>
+    <li>Syncs paid orders and calculates commission on <b>net sales, with a 30-day hold</b> for refunds</li>
+    <li>Pushes counts to GoHighLevel, so <b>the next email fires on its own</b></li>
+  </ul></div></div></details>
+<details class="acc"><summary><span class="num">03</span><span class="nm">Lifecycle emails</span><span class="tease">Every creator message was written and sent one at a time.</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="acc-body"><div class="prob"><b>Before</b>Every creator message was written and sent one at a time.</div><div><p>A creator pipeline and eight workflows in GoHighLevel, carrying 22 emails I wrote and built.</p>
+  <ul>
+    <li>Covers <b>application, acceptance, code delivery, nudges, first sale, Partner and re-engagement</b></li>
+    <li>Every email is generated from one script that <b>blocks health claims, checks the Spam Act sender and unsubscribe line, and rejects hardcoded rates</b></li>
+  </ul></div></div></details>
+<details class="acc"><summary><span class="num">04</span><span class="nm">Campaign mode</span><span class="tease">During store-wide sales, checkout rejected creator codes.</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="acc-body"><div class="prob"><b>Before</b>During store-wide sales, checkout rejected creator codes alongside the sale discount.</div><div><p>A switch for sale periods.</p>
+  <ul>
+    <li>Creator codes <b>combine with the sale discount</b> at a flat sale commission</li>
+    <li>Normal rules <b>restore themselves</b> when the sale ends</li>
+  </ul></div></div></details>
+    </div></div>
 
-    <figure class="kshot wide">
-      <div class="frame"><img src="images/kirri/dashboard-applicants.jpg" alt="The Applicants page of the kirri Keyholders dashboard: a queue of applicants with audience, niche, location and rule check, and a detail card with the applicant's answers" loading="lazy" width="1600" height="775"></div>
-      <figcaption>Applicant review. Shown with sample applicants.</figcaption>
-    </figure>
-    <figure class="kshot tall">
-      <div class="frame"><img src="images/kirri/dashboard-overview.jpg" alt="The program overview: total views on gifted content, creator reach, and the outreach funnel from first message to confirmed creator" loading="lazy" width="810" height="1200"></div>
-      <figcaption>Program overview: content views, reach and the outreach funnel.</figcaption>
-    </figure>
-
-    <div class="narrative">
-      <h3 class="sub">Decisions that mattered</h3>
-      <p>
-        <strong>Creators never report anything.</strong> Tracking runs on the code. Nobody submits a
-        list or claims a sale, so nothing depends on someone remembering to do admin.
-      </p>
-      <p>
-        <strong>Only say what the system can see.</strong> The system sees sales, not social posts.
-        No email ever tells a creator they have not posted; "no sales yet" is the only claim it makes.
-      </p>
-      <p>
-        <strong>Existing creators keep their codes.</strong> The original 36 already had codes their
-        audiences knew. Issuing new ones would have left those audiences holding codes that earned
-        nobody anything, so they got a separate launch path that keeps their code.
-      </p>
-      <p>
-        <strong>Rates are settings, not copy.</strong> Discount, commission and the Partner threshold
-        live in a config tab and reach emails through merge fields. When the rates changed, no email
-        needed rewriting.
-      </p>
-      <p>
-        <strong>Sales periods have their own mode.</strong> During a store-wide sale, checkout
-        rejected creator codes alongside the sale discount. A campaign mode now lets both work
-        together at a flat sale commission, then restores the normal rules when the sale ends.
-      </p>
-      <p>
-        <strong>Rules are checked by the build.</strong> Every email is generated from one script
-        that blocks health claims, checks the sender and unsubscribe line required by the Australian
-        Spam Act, and rejects hardcoded rates.
-      </p>
+    <div class="k-split">
+      <div class="frame">
+        <div class="chrome">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="url"><span><b>Program overview</b></span></div>
+        </div>
+        <img class="k-img" src="images/kirri/dashboard-overview.jpg" alt="The program overview: total views on gifted content, posts live and creator reach" loading="lazy" width="810" height="660">
+      </div>
+      <div>
+        <h3 class="sub first">Decisions that mattered</h3>
+        <div class="k-decisions">
+          <div class="auto"><h4>Creators never report anything</h4><p>Tracking runs on the code. Nobody submits a list or claims a sale, so nothing depends on someone remembering to do admin.</p></div>
+          <div class="auto"><h4>Only say what the system can see</h4><p>It sees sales, not posts. No email ever tells a creator they have not posted; "no sales yet" is the only claim it makes.</p></div>
+          <div class="auto"><h4>Existing creators keep their codes</h4><p>The original 36 had codes their audiences knew. New codes would have stranded those audiences, so they got their own launch path.</p></div>
+          <div class="auto"><h4>Rates are settings, not copy</h4><p>Discount, commission and the Partner threshold live in a config tab. When the rates changed, no email needed rewriting.</p></div>
+        </div>
+      </div>
     </div>
 
   </div>
